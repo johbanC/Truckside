@@ -15,4 +15,20 @@ class ExampleTest extends TestCase
     {
         $this->get('http://'.config('domains.admin').'/')->assertRedirect();
     }
+
+    public function test_the_public_site_defaults_to_english_and_can_switch_to_spanish(): void
+    {
+        $this->get('/')->assertSee('You&#039;re covered.', false);
+
+        $this->get('/lang/es')->assertRedirect(route('web.home'));
+        $this->get('/')->assertSee('Estás cubierto.')->assertSee('English');
+
+        $this->get('/lang/en');
+        $this->get('/')->assertSee('You&#039;re covered.', false);
+    }
+
+    public function test_unknown_locale_is_rejected(): void
+    {
+        $this->get('/lang/fr')->assertNotFound();
+    }
 }
