@@ -2,16 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Panel de administracion: admin.<dominio>. Las rutas del panel las registra Filament
-// (ver app/Providers/Filament/AdminPanelProvider.php). Aqui va solo lo auxiliar.
+// admin.<dominio> queda reservado para el administrador de contenido (CMS) del sitio web.
+// Todavia no existe: por ahora muestra un aviso. La plataforma de cotizaciones (panel del
+// personal) esta en cotizaciones.<dominio>.
 Route::domain(config('domains.admin'))->group(function () {
-    // Idioma del panel (en / es).
-    Route::get('/panel/locale/{locale}', function (string $locale) {
-        abort_unless(in_array($locale, ['en', 'es'], true), 404);
-        if ($user = auth()->user()) {
-            $user->forceFill(['locale' => $locale])->save();
-        }
-
-        return back();
-    })->middleware('auth')->name('panel.locale');
+    Route::get('/', fn () => response()->view('web.admin-placeholder'))->name('admin.placeholder');
 });

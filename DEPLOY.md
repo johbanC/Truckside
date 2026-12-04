@@ -5,7 +5,7 @@ Una sola app Laravel atiende tres dominios:
 | Dominio | Qué sirve |
 |---|---|
 | `tudominio.com` (y `www`) | Sitio web |
-| `admin.tudominio.com` | Panel de administración |
+| `admin.tudominio.com` | Administrador de contenido (CMS) del sitio web, por ahora un aviso |
 | `cotizaciones.tudominio.com` | Plataforma de cotizaciones |
 
 ## 1. Requisitos en hPanel

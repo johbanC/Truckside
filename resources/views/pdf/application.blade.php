@@ -6,7 +6,7 @@
     * { font-family: DejaVu Sans, sans-serif; }
     body { font-size: 11px; color: #1f2937; margin: 0; }
     .wrap { padding: 28px 34px; }
-    .head { border-bottom: 3px solid #F59E0B; padding-bottom: 8px; margin-bottom: 14px; }
+    .head { border-bottom: 3px solid #6AE2AE; padding-bottom: 8px; margin-bottom: 14px; }
     .head td { vertical-align: middle; }
     .brand { font-size: 20px; font-weight: bold; color: #0C2B25; letter-spacing: 1px; }
     .tag { font-size: 8px; letter-spacing: 2px; color: #6b7280; text-transform: uppercase; }

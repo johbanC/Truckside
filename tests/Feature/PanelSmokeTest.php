@@ -24,7 +24,7 @@ class PanelSmokeTest extends TestCase
 
     public function test_dashboard_loads_with_stats_and_no_filament_branding(): void
     {
-        $this->actingAs($this->staff())->get('http://'.config('domains.admin').'/')
+        $this->actingAs($this->staff())->get('http://'.config('domains.cotizaciones').'/')
             ->assertOk()
             ->assertSee('application-stats')      // custom stats widget is on the dashboard
             ->assertDontSee('filament-info-widget'); // Filament branding widget removed
@@ -32,18 +32,18 @@ class PanelSmokeTest extends TestCase
 
     public function test_applications_list_loads(): void
     {
-        $this->actingAs($this->staff())->get('http://'.config('domains.admin').'/applications')->assertOk();
+        $this->actingAs($this->staff())->get('http://'.config('domains.cotizaciones').'/applications')->assertOk();
     }
 
     public function test_create_page_loads(): void
     {
-        $this->actingAs($this->staff())->get('http://'.config('domains.admin').'/applications/create')->assertOk();
+        $this->actingAs($this->staff())->get('http://'.config('domains.cotizaciones').'/applications/create')->assertOk();
     }
 
     public function test_edit_page_loads(): void
     {
         $app = Application::create(['company_name' => 'Smoke Co', 'email' => 'c@x.com']);
-        $this->actingAs($this->staff())->get("http://".config("domains.admin")."/applications/{$app->getKey()}/edit")->assertOk();
+        $this->actingAs($this->staff())->get("http://".config("domains.cotizaciones")."/applications/{$app->getKey()}/edit")->assertOk();
         $app->forceDelete();
     }
 
@@ -106,7 +106,7 @@ class PanelSmokeTest extends TestCase
     public function test_locale_switch_route(): void
     {
         $user = $this->staff();
-        $this->actingAs($user)->get('http://'.config('domains.admin').'/panel/locale/en')->assertRedirect();
+        $this->actingAs($user)->get('http://'.config('domains.cotizaciones').'/panel/locale/en')->assertRedirect();
         $this->assertSame('en', $user->fresh()->locale);
     }
 }

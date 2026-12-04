@@ -26,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->domain(config('domains.admin'))
+            ->domain(config('domains.cotizaciones'))
             ->path('')
             ->login()
             ->brandName('Truckside')

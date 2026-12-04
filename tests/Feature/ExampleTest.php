@@ -11,9 +11,14 @@ class ExampleTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Truckside');
     }
 
-    public function test_admin_domain_redirects_guests_to_login(): void
+    public function test_quotes_panel_redirects_guests_to_login(): void
     {
-        $this->get('http://'.config('domains.admin').'/')->assertRedirect();
+        $this->get('http://'.config('domains.cotizaciones').'/')->assertRedirect();
+    }
+
+    public function test_admin_domain_is_reserved_for_the_future_cms(): void
+    {
+        $this->get('http://'.config('domains.admin').'/')->assertOk()->assertSee('Coming soon');
     }
 
     public function test_the_public_site_defaults_to_english_and_can_switch_to_spanish(): void

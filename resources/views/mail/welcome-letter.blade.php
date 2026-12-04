@@ -21,12 +21,12 @@
                         </td>
                     </tr>
                     <tr>
-                        <td style="background-color:#F59E0B; height:4px; line-height:4px; font-size:0;">&nbsp;</td>
+                        <td style="background-color:#6AE2AE; height:4px; line-height:4px; font-size:0;">&nbsp;</td>
                     </tr>
 
                     <tr>
                         <td style="padding:40px 36px 8px;">
-                            <p style="margin:0 0 4px; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#F59E0B; font-weight:bold;">
+                            <p style="margin:0 0 4px; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#18463C; font-weight:bold;">
                                 {{ __('mail.welcome_letter_subject') }}
                             </p>
                             <h1 style="margin:0 0 22px; font-size:22px; line-height:1.3; color:#0C2B25; font-weight:bold;">
