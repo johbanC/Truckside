@@ -68,7 +68,11 @@
                 <thead><tr>@foreach ($cols as $c)<th>{{ __('app.'.$c) }}</th>@endforeach</tr></thead>
                 <tbody>
                 @foreach ($application->$rel as $row)
-                    <tr>@foreach ($cols as $c)<td>{{ $row->$c }}</td>@endforeach</tr>
+                    <tr>@foreach ($cols as $c)<td>
+                        @if (in_array($c, ['dob', 'date_of_hire'], true)){{ $row->$c?->format('m/d/Y') }}
+                        @elseif ($c === 'stated_value'){{ $row->$c !== null ? '$'.number_format($row->$c, 2) : '' }}
+                        @else{{ $row->$c }}@endif
+                    </td>@endforeach</tr>
                 @endforeach
                 </tbody>
             </table>
