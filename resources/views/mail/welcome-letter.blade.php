@@ -63,12 +63,14 @@
                         <td style="padding:8px 36px 36px;">
                             <table role="presentation" cellpadding="0" cellspacing="0">
                                 <tr>
+                                    @if(config('truckside.agency_phone_tel'))
                                     <td style="border-radius:6px; background-color:#0C2B25;">
                                         <a href="tel:{{ config('truckside.agency_phone_tel') }}" style="display:inline-block; padding:11px 18px; font-size:13px; font-weight:bold; color:#ffffff; text-decoration:none;">
                                             {{ __('mail.call_us') }} · {{ config('truckside.agency_phone') }}
                                         </a>
                                     </td>
                                     <td style="width:10px;"></td>
+                                    @endif
                                     <td style="border-radius:6px; border:1px solid #d1d5db;">
                                         <a href="mailto:{{ config('truckside.agency_email') }}" style="display:inline-block; padding:11px 18px; font-size:13px; font-weight:bold; color:#0C2B25; text-decoration:none;">
                                             {{ __('mail.email_us') }}
@@ -82,8 +84,8 @@
                     <tr>
                         <td style="background-color:#f9fafb; border-top:1px solid #e5e7eb; padding:20px 36px; text-align:center;">
                             <p style="margin:0; font-size:11px; color:#9ca3af; line-height:1.6;">
-                                {{ config('truckside.agency_phone') }} &nbsp;&middot;&nbsp; {{ config('truckside.agency_email') }}<br>
-                                {{ config('truckside.agency_address') }}<br>
+                                {{ config('truckside.agency_contact') }}<br>
+                                @if(config('truckside.agency_address')){{ config('truckside.agency_address') }}<br>@endif
                                 {{ config('truckside.agency_website') }}
                             </p>
                         </td>

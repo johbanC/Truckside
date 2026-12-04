@@ -37,7 +37,11 @@
         <div class="wrap">
             <h1>10-4.<br><span>You're covered.</span></h1>
             <p class="lead">Liability, cargo and physical damage for owner-operators and small fleets. One call, a real agent, a quote you understand.</p>
+            @if(config('truckside.agency_phone_tel'))
             <a class="btn btn-primary" href="tel:{{ config('truckside.agency_phone_tel') }}">Call an agent</a>
+            @else
+            <a class="btn btn-primary" href="mailto:{{ config('truckside.agency_email') }}">Get a quote</a>
+            @endif
         </div>
     </section>
 
@@ -49,6 +53,6 @@
 
     <p class="es">Hablamos tu idioma en la carretera.</p>
 
-    <footer><div class="wrap">{{ config('truckside.agency_name') }} · {{ config('truckside.agency_phone') }} · {{ config('truckside.agency_email') }}</div></footer>
+    <footer><div class="wrap">{{ config('truckside.agency_name') }} · {{ config('truckside.agency_contact') }}</div></footer>
 </body>
 </html>

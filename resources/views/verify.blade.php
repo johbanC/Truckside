@@ -32,7 +32,7 @@
             </p>
         @endif
 
-        <p class="mt-6 text-xs text-white/40">{{ config('truckside.agency_phone') }} · {{ config('truckside.agency_email') }}</p>
+        <p class="mt-6 text-xs text-white/40">{{ config('truckside.agency_contact') }}</p>
     </div>
 </body>
 </html>

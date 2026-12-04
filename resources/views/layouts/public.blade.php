@@ -35,7 +35,7 @@
     </main>
 
     <footer class="mx-auto max-w-3xl px-4 py-8 text-center text-xs text-white/40">
-        {{ config('truckside.agency_phone') }} · {{ config('truckside.agency_email') }} · {{ config('truckside.agency_address') }}
+        {{ config('truckside.agency_footer') }}
     </footer>
 
     @livewireScripts

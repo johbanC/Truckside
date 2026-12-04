@@ -86,8 +86,8 @@ return [
     'pdf_not_ready' => 'The PDF is available only after the client has signed the document.',
 
     'welcome_letter_title' => 'Welcome Letter',
-    'welcome_letter_p1' => 'Thank you for choosing Truckside Insurance Agency to represent the protection of your assets this year with the best commercial insurance. Our company will provide you with all the necessary services during the life of your policy.',
+    'welcome_letter_p1' => 'Thank you for choosing Truckside Insurance Agency LLC to represent the protection of your assets this year with the best commercial insurance. Our company will provide you with all the necessary services during the life of your policy.',
     'welcome_letter_p2' => 'Our mission is to dedicate ourselves to providing the most complete and up to date service to you, the truckers.',
-    'welcome_letter_p3' => 'We hope you feel comfortable with our services and have a new experience to tell your friends, colleagues and family. Do not hesitate to contact us on the line of your trusted advisor or our customer service line :phone.',
-    'welcome_letter_signoff' => 'Truckside Insurance Agency',
+    'welcome_letter_p3' => 'We hope you feel comfortable with our services and have a new experience to tell your friends, colleagues and family. Do not hesitate to contact us on the line of your trusted advisor or our customer service line :contact.',
+    'welcome_letter_signoff' => 'Truckside Insurance Agency LLC',
 ];

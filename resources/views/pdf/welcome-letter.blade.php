@@ -22,8 +22,8 @@
     <table class="head" width="100%"><tr>
         <td><img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('images/brand/logo-dark.png'))) }}" style="height:40px"></td>
         <td class="contact">
-            {{ config('truckside.agency_phone') }} &nbsp;|&nbsp; {{ config('truckside.agency_email') }}<br>
-            {{ config('truckside.agency_address') }}<br>
+            {{ config('truckside.agency_contact') }}<br>
+            @if(config('truckside.agency_address')){{ config('truckside.agency_address') }}<br>@endif
             {{ config('truckside.agency_website') }}
         </td>
     </tr></table>
@@ -36,12 +36,12 @@
     <div class="body">
         <p>{{ __('app.welcome_letter_p1') }}</p>
         <p>{{ __('app.welcome_letter_p2') }}</p>
-        <p>{{ __('app.welcome_letter_p3', ['phone' => config('truckside.agency_phone')]) }}</p>
+        <p>{{ __('app.welcome_letter_p3', ['contact' => config('truckside.agency_phone') ?: config('truckside.agency_email')]) }}</p>
     </div>
 
     <div class="sign-off">{{ __('app.welcome_letter_signoff') }}</div>
 
-    <div class="foot">{{ config('truckside.agency_phone') }} &nbsp;&middot;&nbsp; {{ config('truckside.agency_email') }} &nbsp;&middot;&nbsp; {{ config('truckside.agency_address') }} &nbsp;&middot;&nbsp; {{ config('truckside.agency_website') }}</div>
+    <div class="foot">{{ config('truckside.agency_footer') }}</div>
 </div>
 </body>
 </html>

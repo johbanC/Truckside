@@ -4,7 +4,7 @@ return [
     'welcome_letter_subject' => 'Bienvenido a Truckside Insurance Agency',
     'welcome_letter_preheader' => 'Su carta de bienvenida va adjunta — gracias por elegir a Truckside.',
     'greeting' => 'Estimado/a :name,',
-    'welcome_letter_intro' => 'Gracias por confiar en Truckside Insurance Agency para la protección de su negocio. Su solicitud ha sido completada y estamos muy contentos de tenerlo con nosotros.',
+    'welcome_letter_intro' => 'Gracias por confiar en Truckside Insurance Agency LLC para la protección de su negocio. Su solicitud ha sido completada y estamos muy contentos de tenerlo con nosotros.',
     'welcome_letter_body' => 'Adjunto encontrará su carta de bienvenida oficial — consérvela, confirma que ya forma parte de la familia Truckside.',
     'welcome_letter_body2' => 'Si tiene alguna pregunta sobre su póliza o necesita ayuda, nuestro equipo está siempre disponible.',
     'signoff' => 'Saludos cordiales,',
