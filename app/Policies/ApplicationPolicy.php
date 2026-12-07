@@ -5,9 +5,15 @@ namespace App\Policies;
 use App\Models\Application;
 use App\Models\User;
 
+/**
+ * admin: everything. agent: sees applications they created or of their clients, works only the
+ * ones they created. viewer: read-only, sees all.
+ *
+ * Once the client signs, the data is frozen: nobody "updates" it any more. The owner still
+ * "manages" the application (status, link, quotes, a new version).
+ */
 class ApplicationPolicy
 {
-    // All staff (agent or admin) may see and work on every application.
     public function viewAny(User $user): bool
     {
         return true;
@@ -15,46 +21,55 @@ class ApplicationPolicy
 
     public function view(User $user, Application $application): bool
     {
-        return true;
+        return $user->isAdmin() || $user->isViewer() || $application->isOwnedBy($user);
     }
 
     public function create(User $user): bool
     {
-        return true;
+        return $user->canWrite();
     }
 
-    // The record stays viewable after signing, but every editable section is
-    // disabled and the Save button is removed (see EditApplication /
-    // ApplicationResource::form). The model itself also refuses to persist
-    // changes to a locked application, so this can safely stay open.
+    /** Work with the application: status, link, quotes, documents, a new version. */
+    public function manage(User $user, Application $application): bool
+    {
+        return $user->canWrite() && $application->canRevealSensitiveData($user);
+    }
+
+    /** Change its data: only while it is not signed. */
     public function update(User $user, Application $application): bool
     {
-        return true;
+        return $this->manage($user, $application) && ! $application->isSigned();
+    }
+
+    /** Correct a signed application by creating a new version of it. */
+    public function revise(User $user, Application $application): bool
+    {
+        return $this->manage($user, $application) && $application->isSigned() && ! $application->isSuperseded();
     }
 
     public function reorder(User $user): bool
     {
-        return true;
+        return $user->canWrite();
     }
 
     // A signed / issued document can never be deleted.
     public function delete(User $user, Application $application): bool
     {
-        return $application->isDeletable();
+        return $this->update($user, $application) && $application->isDeletable();
     }
 
     public function deleteAny(User $user): bool
     {
-        return true;
+        return $user->canWrite();
     }
 
     public function forceDelete(User $user, Application $application): bool
     {
-        return $application->isDeletable();
+        return $this->delete($user, $application);
     }
 
     public function restore(User $user, Application $application): bool
     {
-        return true;
+        return $this->update($user, $application);
     }
 }

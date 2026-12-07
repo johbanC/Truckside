@@ -16,6 +16,12 @@ return [
     'agency_contact' => implode(' · ', array_filter([env('TRUCKSIDE_AGENCY_PHONE', ''), env('TRUCKSIDE_AGENCY_EMAIL', 'info@trucksideinsurance.com')])),
     'agency_footer' => implode(' · ', array_filter([env('TRUCKSIDE_AGENCY_PHONE', ''), env('TRUCKSIDE_AGENCY_EMAIL', 'info@trucksideinsurance.com'), env('TRUCKSIDE_AGENCY_ADDRESS', ''), env('TRUCKSIDE_AGENCY_WEBSITE', 'https://trucksideinsurance.com')])),
 
+    // The client's application link.
+    'link_days' => (int) env('TRUCKSIDE_LINK_DAYS', 30),           // how long a link works before it expires
+    'link_pin' => (bool) env('TRUCKSIDE_LINK_PIN', true),          // ask for a PIN before showing driver data
+    'pin_attempts' => (int) env('TRUCKSIDE_PIN_ATTEMPTS', 5),      // wrong PINs allowed ...
+    'pin_decay_minutes' => (int) env('TRUCKSIDE_PIN_DECAY', 15),   // ... per this many minutes
+
     // Legal representative countersignature printed on every generated PDF.
     // Drop the signature image at public/{representative_signature}; if it is
     // missing the PDF still prints the name/title over a blank signature line.

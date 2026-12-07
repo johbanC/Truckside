@@ -11,4 +11,12 @@ return [
     'team_name' => 'El equipo de Truckside',
     'call_us' => 'Llámenos',
     'email_us' => 'Escríbanos',
+    'invitation_subject' => 'Su acceso a Truckside',
+    'invitation_preheader' => 'Cree su contraseña para entrar al panel de Truckside.',
+    'invitation_intro' => 'Tiene acceso al panel de Truckside Insurance Agency. Para entrar, cree su propia contraseña con el botón de abajo.',
+    'invitation_role' => 'Su rol: :role.',
+    'invitation_button' => 'Crear mi contraseña',
+    'invitation_valid' => 'Este enlace es personal y funciona durante :days día(s). Si vence, pida que le envíen otra invitación.',
+    'invitation_fallback' => 'Si el botón no funciona, copie y pegue esta dirección en su navegador:',
+    'invitation_ignore' => 'Si no esperaba este correo, ignórelo: la cuenta no se activa hasta que usted cree la contraseña.',
 ];

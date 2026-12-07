@@ -3,19 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\Application;
+use App\Support\ApplicationAccess;
+use App\Support\PdfDocuments;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Endroid\QrCode\QrCode;
-use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 
 class ApplicationPdfController extends Controller
 {
+    /** The summary as it is now, in either language (staff share this link). */
     public function show(string $token, ?string $locale = null)
     {
-        $application = Application::with(['drivers', 'vehicles', 'trailers', 'coverages'])
-            ->where('token', $token)
-            ->firstOrFail();
+        $application = Application::where('token', $token)->firstOrFail();
+
+        if ($denied = $this->denied($application, live: true)) {
+            return $denied;
+        }
 
         // No document exists until the client has signed. Before that the
         // application is still editable and a PDF could misrepresent it.
@@ -23,39 +26,53 @@ class ApplicationPdfController extends Controller
 
         // Both language versions are always available; default to how it was filled.
         $locale = in_array($locale, ['en', 'es'], true) ? $locale : $application->locale;
-        App::setLocale($locale);
 
-        $qr = (new PngWriter)->write(
-            new QrCode(
-                data: route('verify', $application->verification_code),
-                size: 220,
-                margin: 4,
-            )
-        );
-
-        $signatureDataUri = null;
-        if ($application->signature_path && Storage::disk('public')->exists($application->signature_path)) {
-            $signatureDataUri = 'data:image/png;base64,'
-                .base64_encode(Storage::disk('public')->get($application->signature_path));
-        }
-
-        $pdf = Pdf::loadView('pdf.application', [
-            'application' => $application,
-            'qr' => $qr->getDataUri(),
-            'signature' => $signatureDataUri,
-            'representativeSignature' => $this->representativeSignature(),
-            'representativeName' => config('truckside.representative_name'),
-            'representativeTitle' => config('truckside.representative_title'),
-        ])->setPaper('letter');
+        PdfDocuments::logDownload($application, 'application_'.$locale);
 
         $name = 'Truckside-'.str($application->company_name ?: 'application')->slug().'-'.$locale.'.pdf';
 
-        return $pdf->stream($name);
+        return PdfDocuments::application($application, $locale)->stream($name);
+    }
+
+    /** A client without the PIN is sent to the link page to enter it; an expired or revoked link gets nothing. */
+    protected function denied(Application $application, bool $live)
+    {
+        return match (ApplicationAccess::downloadState($application, $live)) {
+            'pin' => redirect()->route('apply.show', $application->token),
+            'inactive' => abort(403),
+            default => null,
+        };
+    }
+
+    /** The copy the client signed, exactly as it was when they signed it. */
+    public function signed(string $token)
+    {
+        $application = Application::where('token', $token)->firstOrFail();
+
+        if ($denied = $this->denied($application, live: false)) {
+            return $denied;
+        }
+
+        $path = PdfDocuments::signedApplicationPath($application);
+
+        abort_unless($path, 404);
+
+        PdfDocuments::logDownload($application, 'application_signed');
+
+        return Storage::disk(PdfDocuments::DISK)->response(
+            $path,
+            'Truckside-'.str($application->company_name ?: 'application')->slug().'-signed.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
     }
 
     public function welcomeLetter(string $token, ?string $locale = null)
     {
         $application = Application::where('token', $token)->firstOrFail();
+
+        if ($denied = $this->denied($application, live: true)) {
+            return $denied;
+        }
 
         // Same rule as the branded PDF: only after the client has signed.
         abort_unless($application->canSendWelcomeLetter(), 403, __('app.pdf_not_ready'));
@@ -65,6 +82,7 @@ class ApplicationPdfController extends Controller
 
         // The letter carries the date it first went out and keeps it afterwards.
         $application->markWelcomeLetterSent();
+        PdfDocuments::logDownload($application, 'welcome_letter_'.$locale);
 
         $pdf = Pdf::loadView('pdf.welcome-letter', [
             'application' => $application,
@@ -75,23 +93,5 @@ class ApplicationPdfController extends Controller
         $name = 'Truckside-welcome-'.str($application->company_name ?: 'client')->slug().'-'.$locale.'.pdf';
 
         return $pdf->stream($name);
-    }
-
-    /** Static legal-representative signature image as a data URI, or null when not configured. */
-    private function representativeSignature(): ?string
-    {
-        $relative = config('truckside.representative_signature');
-
-        if (! $relative) {
-            return null;
-        }
-
-        $path = public_path($relative);
-
-        if (! is_file($path)) {
-            return null;
-        }
-
-        return 'data:image/'.pathinfo($path, PATHINFO_EXTENSION).';base64,'.base64_encode(file_get_contents($path));
     }
 }

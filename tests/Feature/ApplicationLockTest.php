@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\ApplicationResource\Pages\EditApplication;
+use App\Filament\Resources\ApplicationResource\Pages\ViewApplication;
 use App\Filament\Resources\ApplicationResource\RelationManagers\CoveragesRelationManager;
 use App\Models\Application;
 use App\Models\User;
@@ -93,56 +94,30 @@ class ApplicationLockTest extends TestCase
         $this->assertSame('issued', $app->fresh()->status);
     }
 
-    public function test_edit_page_shows_the_locked_notice_and_drops_the_save_button(): void
+    public function test_a_signed_application_cannot_be_opened_for_editing_but_can_be_viewed(): void
     {
         $signed = Application::create(['company_name' => 'Acme', 'status' => 'signed']);
         $open = Application::create(['company_name' => 'Beta', 'status' => 'created']);
 
-        $lockedPage = Livewire::actingAs($this->staff())
-            ->test(EditApplication::class, ['record' => $signed->getKey()])
-            ->assertOk()
-            ->assertSeeText(__('panel.locked_notice'));
-
-        $this->assertSame([], $this->invokeFormActions($lockedPage->instance()));
-
-        $openPage = Livewire::actingAs($this->staff())
-            ->test(EditApplication::class, ['record' => $open->getKey()])
-            ->assertOk()
-            ->assertDontSeeText(__('panel.locked_notice'));
-
-        $this->assertNotSame([], $this->invokeFormActions($openPage->instance()));
+        $this->actingAs($this->staff())->get($this->panelUrl("/applications/{$signed->getKey()}/edit"))->assertForbidden();
+        $this->actingAs($this->staff())->get($this->panelUrl("/applications/{$signed->getKey()}"))->assertOk();
+        $this->actingAs($this->staff())->get($this->panelUrl("/applications/{$open->getKey()}/edit"))->assertOk();
     }
 
-    private function invokeFormActions(EditApplication $page): array
-    {
-        $method = new \ReflectionMethod($page, 'getFormActions');
-        $method->setAccessible(true);
-
-        return $method->invoke($page);
-    }
-
-    public function test_relation_managers_report_locked_and_hide_write_actions(): void
+    public function test_relation_managers_hide_write_actions_on_a_signed_application(): void
     {
         $signed = Application::create(['company_name' => 'Acme', 'status' => 'signed']);
         $open = Application::create(['company_name' => 'Beta', 'status' => 'created']);
 
-        $lockedRm = Livewire::actingAs($this->staff())
-            ->test(CoveragesRelationManager::class, [
-                'ownerRecord' => $signed,
-                'pageClass' => EditApplication::class,
-            ]);
-        $this->assertTrue($lockedRm->instance()->isApplicationLocked());
-        $lockedRm->assertTableActionDoesNotExist('create')
+        Livewire::actingAs($this->staff())
+            ->test(CoveragesRelationManager::class, ['ownerRecord' => $signed, 'pageClass' => ViewApplication::class])
+            ->assertTableActionDoesNotExist('create')
             ->assertTableActionDoesNotExist('edit')
             ->assertTableActionDoesNotExist('delete');
 
-        $openRm = Livewire::actingAs($this->staff())
-            ->test(CoveragesRelationManager::class, [
-                'ownerRecord' => $open,
-                'pageClass' => EditApplication::class,
-            ]);
-        $this->assertFalse($openRm->instance()->isApplicationLocked());
-        $openRm->assertTableActionExists('create');
+        Livewire::actingAs($this->staff())
+            ->test(CoveragesRelationManager::class, ['ownerRecord' => $open, 'pageClass' => EditApplication::class])
+            ->assertTableActionExists('create');
     }
 
     public function test_pdf_is_not_generated_until_the_client_has_signed(): void
@@ -157,10 +132,11 @@ class ApplicationLockTest extends TestCase
         $this->assertFalse($app->fresh()->canGeneratePdf());
         $this->get('http://'.config('domains.cotizaciones').'/applications/'.$app->token.'/pdf')->assertForbidden();
 
-        $app->forceFill(['signature_path' => 'signatures/'.$app->token.'.png'])->save();
+        $withSignature = Application::create(['company_name' => 'Beta', 'status' => 'created', 'signature_path' => 'signatures/beta.png']);
+        $withSignature->markStatus('signed');
 
-        $this->assertTrue($app->fresh()->canGeneratePdf());
-        $this->get('http://'.config('domains.cotizaciones').'/applications/'.$app->token.'/pdf')
+        $this->assertTrue($withSignature->fresh()->canGeneratePdf());
+        $this->get($this->panelUrl('/applications/'.$withSignature->token.'/pdf'))
             ->assertOk()
             ->assertHeader('content-type', 'application/pdf');
     }
@@ -168,8 +144,8 @@ class ApplicationLockTest extends TestCase
     public function test_pdf_action_is_visible_but_disabled_until_signed(): void
     {
         $open = Application::create(['company_name' => 'Acme', 'status' => 'created']);
-        $signed = Application::create(['company_name' => 'Beta', 'status' => 'signed']);
-        $signed->forceFill(['signature_path' => 'signatures/'.$signed->token.'.png'])->save();
+        $signed = Application::create(['company_name' => 'Beta', 'status' => 'created', 'signature_path' => 'signatures/beta.png']);
+        $signed->markStatus('signed');
 
         Livewire::actingAs($this->staff())
             ->test(EditApplication::class, ['record' => $open->getKey()])
@@ -177,8 +153,9 @@ class ApplicationLockTest extends TestCase
             ->assertActionDisabled('pdf');
 
         Livewire::actingAs($this->staff())
-            ->test(EditApplication::class, ['record' => $signed->getKey()])
+            ->test(ViewApplication::class, ['record' => $signed->getKey()])
             ->assertActionVisible('pdf')
             ->assertActionEnabled('pdf');
+
     }
 }

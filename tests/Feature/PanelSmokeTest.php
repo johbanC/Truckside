@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Filament\Resources\ApplicationResource\Pages\CreateApplication;
 use App\Filament\Resources\ApplicationResource\Pages\EditApplication;
 use App\Models\Application;
+use App\Models\Client;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
@@ -43,7 +44,7 @@ class PanelSmokeTest extends TestCase
     public function test_edit_page_loads(): void
     {
         $app = Application::create(['company_name' => 'Smoke Co', 'email' => 'c@x.com']);
-        $this->actingAs($this->staff())->get("http://".config("domains.cotizaciones")."/applications/{$app->getKey()}/edit")->assertOk();
+        $this->actingAs($this->staff())->get('http://'.config('domains.cotizaciones')."/applications/{$app->getKey()}/edit")->assertOk();
         $app->forceDelete();
     }
 
@@ -53,7 +54,7 @@ class PanelSmokeTest extends TestCase
 
         Livewire::actingAs($user)
             ->test(CreateApplication::class)
-            ->fillForm(['company_name' => 'Acme Freight', 'email' => 'ops@acme.test'])
+            ->fillForm(['client_id' => Client::create(['company_name' => 'Acme Freight', 'email' => 'ops@acme.test'])->id])
             ->call('create')
             ->assertHasNoFormErrors();
 

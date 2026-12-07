@@ -16,14 +16,14 @@ class ApplyFormTest extends TestCase
 
     private function staff(): User
     {
-        return User::factory()->create(['role' => 'agent', 'locale' => 'es']);
+        return User::factory()->create(['role' => 'admin', 'locale' => 'es']);
     }
 
     public function test_client_link_loads_and_shows_the_review(): void
     {
         $app = Application::create(['company_name' => 'Acme']);
 
-        $this->get("http://".config("domains.cotizaciones")."/apply/{$app->token}")
+        $this->get('http://'.config('domains.cotizaciones')."/apply/{$app->token}")
             ->assertOk()
             ->assertSee(__('app.review_title'))
             ->assertSee(__('app.sign_send'));
@@ -48,7 +48,7 @@ class ApplyFormTest extends TestCase
     {
         $app = Application::create(['company_name' => 'Acme', 'status' => 'cancelled']);
 
-        $this->get("http://".config("domains.cotizaciones")."/apply/{$app->token}")
+        $this->get('http://'.config('domains.cotizaciones')."/apply/{$app->token}")
             ->assertOk()
             ->assertSee(__('app.cancelled_title'))
             ->assertDontSee(__('app.sign_send'));
@@ -88,24 +88,24 @@ class ApplyFormTest extends TestCase
         $this->assertNotNull($app->signed_at);
 
         // Re-opening a signed doc shows the locked state, not the form.
-        $this->get("http://".config("domains.cotizaciones")."/apply/{$app->token}")->assertSee(__('app.already_signed_title'));
+        $this->get('http://'.config('domains.cotizaciones')."/apply/{$app->token}")->assertSee(__('app.already_signed_title'));
     }
 
-    public function test_advisor_oversized_row_values_are_truncated(): void
+    public function test_advisor_oversized_row_values_are_rejected_not_saved(): void
     {
         $app = Application::create(['company_name' => 'Acme']);
 
         Livewire::actingAs($this->staff())
             ->test(ApplyForm::class, ['token' => $app->token])
+            ->set('step', 3)
             ->set('vehicles', [[
                 'year' => str_repeat('X', 200),
                 'vin' => str_repeat('Y', 200),
             ]])
             ->call('next')
-            ->assertHasNoErrors();
+            ->assertHasErrors(['vehicles.0.year', 'vehicles.0.vin'])
+            ->assertSet('step', 3);
 
-        $vehicle = $app->vehicles()->first();
-        $this->assertLessThanOrEqual(20, mb_strlen($vehicle->year));
-        $this->assertLessThanOrEqual(64, mb_strlen($vehicle->vin));
+        $this->assertSame(0, $app->vehicles()->count());
     }
 }

@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->domain(config('domains.cotizaciones'))
             ->path('')
             ->login()
+            ->passwordReset()
             ->brandName('Truckside')
             ->brandLogo(asset('images/brand/logo-dark.png'))
             ->darkModeBrandLogo(asset('images/brand/logo-white.png'))

@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\ApplicationResource\RelationManagers;
 
-use App\Filament\Resources\ApplicationResource\RelationManagers\Concerns\LocksWithApplication;
+use App\Rules\ValidVin;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -12,8 +12,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class TrailersRelationManager extends RelationManager
 {
-    use LocksWithApplication;
-
     protected static string $relationship = 'trailers';
 
     public static function getTitle(Model $ownerRecord, string $pageClass): string
@@ -24,9 +22,13 @@ class TrailersRelationManager extends RelationManager
     public function form(Form $form): Form
     {
         return $form->columns(2)->schema([
-            Forms\Components\TextInput::make('year')->label(__('app.year'))->maxLength(4),
+            Forms\Components\TextInput::make('year')->label(__('app.year'))->extraInputAttributes(['maxlength' => 4, 'inputmode' => 'numeric'])
+                ->rules(['integer', 'between:1950,'.(now()->year + 1)])
+                ->live(onBlur: true)
+                ->validationMessages(['between' => __('app.validation.year_range', ['min' => 1950, 'max' => now()->year + 1])]),
             Forms\Components\TextInput::make('make')->label(__('app.make'))->maxLength(190),
-            Forms\Components\TextInput::make('vin')->label(__('app.vin'))->maxLength(17),
+            Forms\Components\TextInput::make('vin')->label(__('app.vin'))->maxLength(17)
+                ->rules(fn (Forms\Get $get) => [new ValidVin($get('year'))]),
             Forms\Components\TextInput::make('body_type')->label(__('app.body_type'))->maxLength(190),
             Forms\Components\TextInput::make('stated_value')->label(__('app.stated_value'))->numeric()->prefix('$'),
         ]);
@@ -34,8 +36,6 @@ class TrailersRelationManager extends RelationManager
 
     public function table(Table $table): Table
     {
-        $unlocked = fn (): bool => ! $this->isApplicationLocked();
-
         return $table
             ->recordTitleAttribute('vin')
             ->reorderable('sort_order')
@@ -46,15 +46,8 @@ class TrailersRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('body_type')->label(__('app.body_type')),
                 Tables\Columns\TextColumn::make('stated_value')->label(__('app.stated_value'))->money('USD'),
             ])
-            ->headerActions([Tables\Actions\CreateAction::make()->label(__('app.add'))->visible($unlocked)])
-            ->actions([
-                Tables\Actions\EditAction::make()->visible($unlocked),
-                Tables\Actions\DeleteAction::make()->visible($unlocked),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ])->visible($unlocked),
-            ]);
+            ->headerActions([Tables\Actions\CreateAction::make()->label(__('app.add'))])
+            ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()])
+            ->bulkActions([Tables\Actions\BulkActionGroup::make([Tables\Actions\DeleteBulkAction::make()])]);
     }
 }

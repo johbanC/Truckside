@@ -14,12 +14,40 @@
         <button wire:click="switchLocale('es')" class="rounded px-2 py-1 {{ app()->getLocale() === 'es' ? 'bg-brand text-navy-dark' : 'bg-white/10' }}">ES</button>
     </div>
 
+    @if ($application->is_demo)
+        <p class="rounded-lg border border-brand/40 bg-brand/10 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-brand">{{ __('app.demo_notice') }}</p>
+    @endif
+
+    {{-- ===== The link is not usable (expired / revoked) ===== --}}
+    @if (in_array($access, ['expired', 'revoked'], true))
+        <div class="{{ $card }} py-10 text-center">
+            <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/20 text-2xl text-red-300">&times;</div>
+            <h2 class="text-lg font-semibold">{{ __('app.link_'.$access.'_title') }}</h2>
+            <p class="mx-auto mt-2 max-w-md text-sm text-white/60">{{ __('app.link_'.$access.'_body') }}</p>
+        </div>
+
+    {{-- ===== Driver data sits behind a PIN ===== --}}
+    @elseif ($access === 'pin')
+        <div class="{{ $card }} mx-auto max-w-md text-center">
+            <h2 class="text-lg font-semibold">{{ __('app.pin_title') }}</h2>
+            <p class="mt-2 text-sm text-white/60">{{ __('app.pin_body') }}</p>
+            <form wire:submit="verifyPin" class="mt-5 space-y-3">
+                <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" wire:model="pin" autofocus
+                       class="{{ $input }} text-center text-lg tracking-widest" placeholder="••••••">
+                @if ($pinMessage)
+                    <p class="text-sm text-red-300">{{ $pinMessage }}</p>
+                @endif
+                <button type="submit" class="{{ $btn }} w-full">{{ __('app.pin_submit') }}</button>
+            </form>
+        </div>
+
     {{-- ===== DONE: signed ===== --}}
-    @if ($done === 'signed')
+    @elseif ($done === 'signed')
         <div class="{{ $card }} py-10 text-center">
             <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-navy-dark">&check;</div>
             <h2 class="text-lg font-semibold">{{ __('app.thanks_title') }}</h2>
             <p class="mt-2 text-sm text-white/60">{{ __('app.thanks_body') }}</p>
+            <a href="{{ route('applications.signed', $application->token) }}" target="_blank" class="{{ $btn }} mt-5 inline-block">{{ __('app.download_signed_copy') }}</a>
         </div>
 
     {{-- ===== DONE: advisor saved (no signature yet) ===== --}}
@@ -43,13 +71,17 @@
     {{-- ===== Already signed ===== --}}
     @elseif ($locked)
         <div class="{{ $card }} space-y-6">
+            @if ($application->isSuperseded())
+                <p class="rounded-lg border border-white/20 bg-white/5 px-4 py-3 text-sm text-white/70">{{ __('app.superseded_notice') }}</p>
+            @endif
             <div class="rounded-lg border border-brand/30 bg-brand/10 p-4 text-sm">
                 <p class="font-semibold text-brand">{{ __('app.already_signed_title') }}</p>
                 <p class="mt-1 text-white/70">
                     {{ __('app.signer_name') }}: {{ $application->signer_name }} &nbsp;·&nbsp;
-                    {{ optional($application->disclosure_accepted_at)->format('m/d/Y H:i') }}
+                    {{ \App\Support\Format::dateTime($application->disclosure_accepted_at) }}
                 </p>
             </div>
+            <a href="{{ route('applications.signed', $application->token) }}" target="_blank" class="{{ $btn }} inline-block">{{ __('app.download_signed_copy') }}</a>
             @include('livewire.partials.apply-review')
         </div>
 
@@ -79,7 +111,8 @@
                     ] as $field => $type)
                         <div>
                             <label class="{{ $label }}">{{ __('app.'.$field) }}</label>
-                            <input type="{{ $type }}" wire:model="form.{{ $field }}" class="{{ $input }}">
+                            <input type="{{ $type }}" wire:model="form.{{ $field }}" class="{{ $input }} @error('form.'.$field) border-red-400 @enderror">
+                            @error('form.'.$field) <p class="mt-1 text-xs text-red-300">{{ $message }}</p> @enderror
                         </div>
                     @endforeach
                     <div class="sm:col-span-2">
@@ -99,22 +132,71 @@
                                     <span class="text-xs text-white/50">#{{ $i + 1 }}</span>
                                     <button wire:click="removeRow('{{ $col }}', {{ $i }})" class="text-xs text-red-300 hover:text-red-200">{{ __('app.remove') }}</button>
                                 </div>
+                                @php
+                                    // field => [type, extra css, extra attributes]
+                                    $spec = [
+                                        'drivers' => [
+                                            'driver_name' => ['text', 'sm:col-span-2', ''],
+                                            'dob' => ['date', '', ''],
+                                            'cdl_number' => ['text', '', 'maxlength="25"'],
+                                            'state_issued' => ['text', '', 'maxlength="40"'],
+                                            'cdl_issue_date' => ['date', '', ''],
+                                            'cdl_expiry_date' => ['date', '', ''],
+                                            'experience' => ['text', '', 'maxlength="60"'],
+                                            'date_of_hire' => ['date', '', ''],
+                                        ],
+                                        'vehicles' => [
+                                            'year' => ['text', '', 'maxlength="4" inputmode="numeric"'],
+                                            'make' => ['text', '', 'maxlength="120"'],
+                                            'vin' => ['text', '', 'maxlength="17" autocapitalize="characters"'],
+                                            'body_type' => ['text', '', 'maxlength="120"'],
+                                            'garaging_zip' => ['text', '', 'maxlength="10" inputmode="numeric"'],
+                                            'stated_value' => ['number', '', 'step="0.01"'],
+                                        ],
+                                        'trailers' => [
+                                            'year' => ['text', '', 'maxlength="4" inputmode="numeric"'],
+                                            'make' => ['text', '', 'maxlength="120"'],
+                                            'vin' => ['text', '', 'maxlength="17" autocapitalize="characters"'],
+                                            'body_type' => ['text', '', 'maxlength="120"'],
+                                            'stated_value' => ['number', '', 'step="0.01"'],
+                                        ],
+                                    ][$col];
+                                    $warnings = $col === 'drivers'
+                                        ? \App\Support\DataQuality::driverWarnings($row, $application->effective_date)
+                                        : \App\Support\DataQuality::vehicleWarnings($row);
+                                @endphp
                                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                    @if ($col === 'drivers')
-                                        <div class="sm:col-span-2"><label class="{{ $label }}">{{ __('app.driver_name') }}</label><input wire:model="drivers.{{ $i }}.driver_name" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.dob') }}</label><input type="date" wire:model="drivers.{{ $i }}.dob" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.cdl_number') }}</label><input wire:model="drivers.{{ $i }}.cdl_number" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.state_issued') }}</label><input maxlength="40" wire:model="drivers.{{ $i }}.state_issued" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.experience') }}</label><input maxlength="60" wire:model="drivers.{{ $i }}.experience" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.date_of_hire') }}</label><input type="date" wire:model="drivers.{{ $i }}.date_of_hire" class="{{ $input }}"></div>
-                                    @else
-                                        <div><label class="{{ $label }}">{{ __('app.year') }}</label><input maxlength="4" inputmode="numeric" wire:model="{{ $col }}.{{ $i }}.year" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.make') }}</label><input maxlength="120" wire:model="{{ $col }}.{{ $i }}.make" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.vin') }}</label><input maxlength="17" wire:model="{{ $col }}.{{ $i }}.vin" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.body_type') }}</label><input maxlength="120" wire:model="{{ $col }}.{{ $i }}.body_type" class="{{ $input }}"></div>
-                                        <div><label class="{{ $label }}">{{ __('app.stated_value') }}</label><input type="number" wire:model="{{ $col }}.{{ $i }}.stated_value" class="{{ $input }}"></div>
+                                    @foreach ($spec as $f => [$type, $span, $attrs])
+                                        <div class="{{ $span }}">
+                                            <label class="{{ $label }}">{{ __('app.'.$f) }}</label>
+                                            <input type="{{ $type }}" {!! $attrs !!} wire:model.blur="{{ $col }}.{{ $i }}.{{ $f }}" class="{{ $input }} @error($col.'.'.$i.'.'.$f) border-red-400 @enderror">
+                                            @error($col.'.'.$i.'.'.$f) <p class="mt-1 text-xs text-red-300">{{ $message }}</p> @enderror
+                                        </div>
+                                    @endforeach
+
+                                    @if ($col === 'vehicles')
+                                        <div class="sm:col-span-3 rounded-lg border border-white/10 p-3">
+                                            <label class="flex items-center gap-2 text-sm">
+                                                <input type="checkbox" wire:model.live="vehicles.{{ $i }}.has_physical_damage" class="h-4 w-4 rounded border-white/30 bg-white/10 text-brand">
+                                                {{ __('app.has_physical_damage') }}
+                                            </label>
+                                            @if (! empty($row['has_physical_damage']))
+                                                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                                    @foreach (['physical_damage_value', 'physical_damage_deductible'] as $f)
+                                                        <div>
+                                                            <label class="{{ $label }}">{{ __('app.'.$f) }}</label>
+                                                            <input type="number" step="0.01" wire:model.blur="vehicles.{{ $i }}.{{ $f }}" class="{{ $input }} @error('vehicles.'.$i.'.'.$f) border-red-400 @enderror">
+                                                            @error('vehicles.'.$i.'.'.$f) <p class="mt-1 text-xs text-red-300">{{ $message }}</p> @enderror
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
+                                @foreach ($warnings as $warning)
+                                    <p class="mt-3 rounded-lg border border-brand/40 bg-brand/10 px-3 py-2 text-xs text-brand">&#9888; {{ $warning }}</p>
+                                @endforeach
                             </div>
                         @empty
                             <p class="text-sm text-white/40">{{ __('app.none_yet') }}</p>
@@ -125,25 +207,7 @@
             @endforeach
 
             @if ($step === 5)
-                <h2 class="mb-5 text-lg font-semibold">{{ __('app.coverages_list') }}</h2>
-                <div class="space-y-4">
-                    @forelse ($coverages as $i => $row)
-                        <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-                            <div class="mb-3 flex items-center justify-between">
-                                <span class="text-xs text-white/50">#{{ $i + 1 }}</span>
-                                <button wire:click="removeRow('coverages', {{ $i }})" class="text-xs text-red-300 hover:text-red-200">{{ __('app.remove') }}</button>
-                            </div>
-                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                <div><label class="{{ $label }}">{{ __('app.coverage') }}</label><input wire:model="coverages.{{ $i }}.coverage" class="{{ $input }}"></div>
-                                <div><label class="{{ $label }}">{{ __('app.limit') }}</label><input wire:model="coverages.{{ $i }}.limit_amount" class="{{ $input }}"></div>
-                                <div><label class="{{ $label }}">{{ __('app.deductible') }}</label><input wire:model="coverages.{{ $i }}.deductible" class="{{ $input }}"></div>
-                            </div>
-                        </div>
-                    @empty
-                        <p class="text-sm text-white/40">{{ __('app.none_yet') }}</p>
-                    @endforelse
-                    <button wire:click="addRow('coverages')" class="{{ $btnGhost }}">+ {{ __('app.add') }}</button>
-                </div>
+                @include('livewire.partials.coverage-picker')
             @endif
 
             @if ($step === 6)
@@ -155,9 +219,13 @@
                 @endphp
                 <h2 class="mb-5 text-lg font-semibold">{{ __('app.finance_proposal') }}</h2>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div><label class="{{ $label }}">{{ __('app.down_payment') }}</label><input type="number" step="0.01" wire:model="form.down_payment" class="{{ $input }}"></div>
-                    <div><label class="{{ $label }}">{{ __('app.number_of_payments') }}</label><input type="number" wire:model="form.number_of_payments" class="{{ $input }}"></div>
-                    <div><label class="{{ $label }}">{{ __('app.monthly_payment') }}</label><input type="number" step="0.01" wire:model="form.monthly_payment" class="{{ $input }}"></div>
+                    @foreach (['down_payment' => '0.01', 'number_of_payments' => '1', 'monthly_payment' => '0.01'] as $f => $stepAttr)
+                        <div>
+                            <label class="{{ $label }}">{{ __('app.'.$f) }}</label>
+                            <input type="number" step="{{ $stepAttr }}" wire:model="form.{{ $f }}" class="{{ $input }} @error('form.'.$f) border-red-400 @enderror">
+                            @error('form.'.$f) <p class="mt-1 text-xs text-red-300">{{ $message }}</p> @enderror
+                        </div>
+                    @endforeach
                 </div>
                 <div class="mt-4 border-t border-white/10 pt-4 text-sm">
                     <div class="flex justify-between text-white/60">
@@ -177,6 +245,10 @@
                 </div>
             @endif
         </div>
+
+        @error('summary')
+            <p class="rounded-lg border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{{ $message }}</p>
+        @enderror
 
         <div class="flex items-center justify-between">
             <button wire:click="back" @class([$btnGhost, 'invisible' => $step === 1])>{{ __('app.back') }}</button>
@@ -198,10 +270,12 @@
             <p class="mb-6 text-sm text-white/50">{{ __('app.review_client_hint') }}</p>
             @include('livewire.partials.apply-review')
 
-            <div class="mt-8 border-t border-white/10 pt-6">
-                @include('livewire.partials.sign-block')
-                <button wire:click="sign" class="{{ $btn }} mt-6 w-full sm:w-auto">{{ __('app.sign_send') }}</button>
-            </div>
+            @unless ($staffReadOnly)
+                <div class="mt-8 border-t border-white/10 pt-6">
+                    @include('livewire.partials.sign-block')
+                    <button wire:click="sign" class="{{ $btn }} mt-6 w-full sm:w-auto">{{ __('app.sign_send') }}</button>
+                </div>
+            @endunless
         </div>
     @endif
 </div>

@@ -45,5 +45,11 @@ php artisan migrate --force
 php artisan optimize
 ```
 
+## Antes de desplegar los modulos de Clientes y Cotizaciones (una sola vez)
+1. **Respaldar la base de datos** desde hPanel (hay 8 migraciones nuevas que crean y rellenan tablas).
+2. Agregar al `.env` las variables `TRUCKSIDE_LINK_*` y `MAIL_*` de `.env.production.example`.
+3. Confirmar que su usuario tiene `role = admin` en la tabla `users`.
+4. Despues de migrar, revisar en el panel el catalogo de coberturas.
+
 ## 6. SSL
 En hPanel → Security → SSL, activar el certificado para el dominio y cada subdominio.

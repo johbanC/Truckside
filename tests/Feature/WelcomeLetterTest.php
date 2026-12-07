@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\ApplicationResource\Pages\EditApplication;
+use App\Filament\Resources\ApplicationResource\Pages\ViewApplication;
 use App\Mail\WelcomeLetterMail;
 use App\Models\Application;
 use App\Models\User;
@@ -84,7 +85,7 @@ class WelcomeLetterTest extends TestCase
 
         $signed = $this->signed();
         Livewire::actingAs($staff)
-            ->test(EditApplication::class, ['record' => $signed->getKey()])
+            ->test(ViewApplication::class, ['record' => $signed->getKey()])
             ->assertActionVisible('welcomeLetter')
             ->assertActionEnabled('welcomeLetter');
     }
