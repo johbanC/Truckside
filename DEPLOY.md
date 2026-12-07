@@ -9,7 +9,7 @@ Una sola app Laravel atiende tres dominios:
 | `cotizaciones.tudominio.com` | Plataforma de cotizaciones |
 
 ## 1. Requisitos en hPanel
-- **Advanced → PHP Configuration:** PHP 8.3 o superior (Laravel 13 lo exige).
+- **Advanced → PHP Configuration:** PHP 8.4 o superior (lo exige composer.json).
 - **Databases → MySQL:** base `u236620409_truckside` y un usuario con todos los permisos.
 - **Domains → Subdomains:** crear `admin` y `cotizaciones`.
 - Los subdominios necesitan un dominio real. Un dominio temporal de Hostinger
