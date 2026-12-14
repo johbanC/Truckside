@@ -123,7 +123,7 @@
 <div><div class="grad" style="font-family:'Rethink Sans',sans-serif;font-size:52px;font-weight:800">5,000+</div><div style="color:#c9ddd7;font-size:14px">{!! st('home.clients-protected') !!}</div></div>
 <div><div class="grad" style="font-family:'Rethink Sans',sans-serif;font-size:52px;font-weight:800">{!! st('home.fl-tx') !!}</div><div style="color:#c9ddd7;font-size:14px">{!! st('home.licensed-states') !!}</div></div>
 <div><div class="grad" style="font-family:'Rethink Sans',sans-serif;font-size:52px;font-weight:800">{!! st('home.multiple') !!}</div><div style="color:#c9ddd7;font-size:14px">{!! st('home.top-rated-insurance-carriers') !!}</div></div>
-<div><div class="grad" style="font-family: 'Rethink Sans',sans-serif; font-size: 52px; font-weight: 800; width: 321px">{!! st('home.personalized') !!}</div><div style="color:#c9ddd7;font-size:14px">{!! st('home.insurance-guidance') !!}</div></div>
+<div><div class="grad" style="font-family:'Rethink Sans',sans-serif;font-size:52px;font-weight:800">{!! st('home.personalized') !!}</div><div style="color:#c9ddd7;font-size:14px">{!! st('home.insurance-guidance') !!}</div></div>
 </div>
 </div>
 </section>

@@ -61,3 +61,42 @@ img,video{max-width:100%}
   [style*="padding:104px"],[style*="padding:96px"],[style*="padding:120px"]{padding-top:64px!important;padding-bottom:64px!important}
   [style*="padding:36px"],[style*="padding:40px"]{padding:22px!important}
 }
+
+/* Encabezado y menu (responsive) */
+.site-header{background:#0c2b25;position:relative;z-index:30}
+.site-header__row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.site-logo{display:flex;flex:none}
+.site-logo img{height:44px;width:auto;display:block}
+.site-menu{display:flex;align-items:center;justify-content:space-between;gap:28px;flex:1;margin-left:32px}
+.site-nav{display:flex;gap:28px;font-weight:500;font-size:14px}
+.site-nav a{text-decoration:none;color:#ffffff;padding:6px 0;border-bottom:2px solid transparent}
+.site-nav a:hover{color:#6ae2ae}
+.site-nav a[aria-current="page"]{color:#6ae2ae;font-weight:700;border-bottom-color:#6ae2ae}
+.site-phone{font-size:14px;text-decoration:none;color:#ffffff;font-weight:600;white-space:nowrap}
+.site-phone:hover{color:#6ae2ae}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid #2c5a50;border-radius:12px;background:transparent;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:#6ae2ae;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav-toggle{display:flex}
+  .site-header__row{flex-wrap:wrap}
+  .site-menu{display:none;flex:1 1 100%;margin:0;flex-direction:column;align-items:stretch;gap:0;padding-top:6px}
+  .site-menu.open{display:flex}
+  .site-nav{flex-direction:column;gap:0;font-size:17px}
+  .site-nav a{padding:16px 4px;border-bottom:1px solid #1f4a41}
+  .site-nav a[aria-current="page"]{border-bottom-color:#1f4a41}
+  .site-phone{display:flex;align-items:center;justify-content:center;margin:18px 0 8px;min-height:48px;border-radius:999px;background:#6ae2ae;color:#0c2b25;font-size:16px;font-weight:700}
+  .site-phone:hover{color:#0c2b25;background:#8ff0c4}
+}
+
+/* Movil: textos largos (correo, telefono) no deben desbordar su caja */
+@media (max-width:560px){
+  strong[style*="font-size:24px"]{font-size:17px!important;overflow-wrap:anywhere}
+  [style*="min-width"]{min-width:0!important}
+}
+
+/* Cifras grandes y datos de contacto: se ajustan al ancho disponible */
+[style*="font-size:52px"]{font-size:clamp(28px,3.2vw,44px)!important}
+.ccard a,.ccard span,.ccard strong{overflow-wrap:anywhere}

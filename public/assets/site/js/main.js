@@ -2,6 +2,18 @@
 (function () {
   var D = window.TRUCKSIDE_DATA || {};
 
+  // Menu movil
+  var toggle = document.querySelector('.nav-toggle'), menu = document.getElementById('site-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
   // Home: palabra rotativa del hero
   var word = document.getElementById('hero-word');
   if (word) {

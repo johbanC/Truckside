@@ -45,4 +45,14 @@ class ExampleTest extends TestCase
     {
         $this->get('http://'.config('domains.admin').'/')->assertRedirect();
     }
+
+    public function test_every_page_has_the_responsive_menu_and_versioned_assets(): void
+    {
+        foreach (array_keys(HomeController::PAGES) as $page) {
+            $this->get($page === '/' ? '/' : '/'.$page)
+                ->assertSee('class="nav-toggle"', false)
+                ->assertSee('id="site-menu"', false)
+                ->assertSee('/assets/site/css/styles.css?v=', false);
+        }
+    }
 }

@@ -19,7 +19,7 @@
 <meta property="og:locale" content="{{ app()->getLocale() === 'es' ? 'es_US' : 'en_US' }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/assets/site/css/styles.css">
+<link rel="stylesheet" href="/assets/site/css/styles.css?v={{ @filemtime(public_path('assets/site/css/styles.css')) }}">
 </head>
 <body>
 @php
@@ -35,15 +35,18 @@
 </div>
 </div>
 
-<header style="background:#0c2b25">
-<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
-<a href="/" style="display:flex"><img src="{{ site_media('truckside-logo') }}" alt="Truckside commercial truck insurance agency" style="height:44px;width:auto;display:block"></a>
-<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;font-weight:500;font-size:14px">
+<header class="site-header">
+<div class="wrap site-header__row">
+<a href="/" class="site-logo"><img src="{{ site_media('truckside-logo') }}" alt="Truckside commercial truck insurance agency"></a>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="site-menu" id="site-menu">
+<nav aria-label="Main" class="site-nav">
 @foreach($nav as $key => [$href, $label])
-<a href="{{ $href }}" @if($active === $key) aria-current="page" @endif style="text-decoration:none;color:{{ $active === $key ? '#6ae2ae' : '#ffffff' }};{{ $active === $key ? 'font-weight:700' : '' }}">{{ $label }}</a>
+<a href="{{ $href }}" @if($active === $key) aria-current="page" @endif>{{ $label }}</a>
 @endforeach
 </nav>
-<a href="{{ $telHref }}" style="font-size:14px;text-decoration:none;color:#ffffff;font-weight:600">{{ $phone ? st_plain('layout.sales').' '.$phone : st_plain('layout.email-us') }}</a>
+<a class="site-phone" href="{{ $telHref }}">{{ $phone ? st_plain('layout.sales').' '.$phone : st_plain('layout.email-us') }}</a>
+</div>
 </div>
 </header>
 
@@ -60,6 +63,6 @@
 
 </div>
 @stack('scripts')
-<script src="/assets/site/js/main.js" defer></script>
+<script src="/assets/site/js/main.js?v={{ @filemtime(public_path('assets/site/js/main.js')) }}" defer></script>
 </body>
 </html>
