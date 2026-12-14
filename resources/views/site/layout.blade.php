@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,15 +10,16 @@
 </head>
 <body>
 @php
-    $nav = ['index' => ['/', 'Home'], 'about-us' => ['/about-us', 'About Us'], 'services' => ['/services', 'Services'], 'help-support' => ['/help-support', 'Help & Support']];
+    $nav = ['index' => ['/', st_plain('layout.nav-home')], 'about-us' => ['/about-us', st_plain('layout.nav-about')], 'services' => ['/services', st_plain('layout.nav-services')], 'help-support' => ['/help-support', st_plain('layout.nav-help')]];
     $active = trim($__env->yieldContent('active'));
 @endphp
 <div style="width:100%">
 
 <div style="background:#0c2b25;border-bottom:1px solid #1f4a41">
 <div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:16px;padding-top:8px;padding-bottom:8px;position:relative;flex-wrap:wrap">
-<span style="color:#ffffff;font-size:14px;font-weight:600">@if($promoText){{ $promoText }}@else Get your <span style="color:#6ae2ae">free insurance quote</span> today @endif</span>
-<a class="btn" href="/get-quote" style="min-height:32px;padding:0 16px;font-size:13px">Free Quote</a>
+<span style="color:#ffffff;font-size:14px;font-weight:600">@if($promoText){{ $promoText }}@else{!! st('layout.promo-pre') !!}<span style="color:#6ae2ae">{!! st('layout.promo-mid') !!}</span>{!! st('layout.promo-post') !!}@endif</span>
+<a class="btn" href="/get-quote" style="min-height:32px;padding:0 16px;font-size:13px">{!! st('layout.free-quote') !!}</a>
+<a href="{{ route('web.locale', app()->getLocale() === 'es' ? 'en' : 'es') }}" hreflang="{{ app()->getLocale() === 'es' ? 'en' : 'es' }}" style="position:absolute;right:24px;min-height:32px;padding:0 6px 0 12px;border-radius:999px;border:1px solid #2c5a50;color:#ffffff;font:600 12px Inter,sans-serif;display:flex;align-items:center;gap:8px;text-decoration:none">{{ st_plain('layout.switch') }} <span style="background:#6ae2ae;color:#0c2b25;border-radius:999px;padding:3px 8px">{{ strtoupper(app()->getLocale() === 'es' ? 'en' : 'es') }}</span></a>
 </div>
 </div>
 
@@ -30,7 +31,7 @@
 <a href="{{ $href }}" @if($active === $key) aria-current="page" @endif style="text-decoration:none;color:{{ $active === $key ? '#6ae2ae' : '#ffffff' }};{{ $active === $key ? 'font-weight:700' : '' }}">{{ $label }}</a>
 @endforeach
 </nav>
-<a href="{{ $telHref }}" style="font-size:14px;text-decoration:none;color:#ffffff;font-weight:600">{{ $phone ? 'Sales: '.$phone : 'Email us' }}</a>
+<a href="{{ $telHref }}" style="font-size:14px;text-decoration:none;color:#ffffff;font-weight:600">{{ $phone ? st_plain('layout.sales').' '.$phone : st_plain('layout.email-us') }}</a>
 </div>
 </header>
 

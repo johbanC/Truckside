@@ -6,9 +6,9 @@
 @section('content')
 <section id="top" class="topo" style="position:relative;overflow:hidden;background:radial-gradient(55% 90% at 100% 10%,#1f6b55 0%,rgba(12,43,37,0) 60%),#0c2b25;color:#ffffff;padding:88px 0 96px">
 <div class="wrap" style="display:flex;flex-direction:column;gap:20px">
-<span class="eb" style="color:#6ae2ae">PRIVACY POLICY</span>
-<h1 style="font-size:64px;line-height:1.04;letter-spacing:-.02em;font-weight:800">Privacy Policy</h1>
-<p style="margin:0;font-size:18px;line-height:1.6;color:#c9ddd7;max-width:640px">This Privacy Policy explains how Truckside collects, uses, protects, and shares information provided through our website, quote forms, calls, messages, support channels, and policy-related communications.</p>
+<span class="eb" style="color:#6ae2ae">{!! st('privacy.privacy-policy') !!}</span>
+<h1 style="font-size:64px;line-height:1.04;letter-spacing:-.02em;font-weight:800">{!! st('privacy.privacy-policy-2') !!}</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#c9ddd7;max-width:640px">{!! st('privacy.this-privacy-policy-explains-how') !!}</p>
 </div>
 </section>
 
@@ -16,33 +16,33 @@
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px">
 <article style="background:#ffffff;border:1px solid #e3ece9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="width:40px;height:40px;border-radius:10px;background:#e3f8ee;color:#1d7a5c;display:flex;align-items:center;justify-content:center;font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:14px">01</span>
-<h2 style="font-size:20px">Information we collect</h2>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">We may collect your name, phone number, email address, mailing address, insurance needs, quote details, business information, vehicle or fleet details, communication preferences, and other information you choose to provide.</p>
+<h2 style="font-size:20px">{!! st('privacy.information-we-collect') !!}</h2>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">{!! st('privacy.we-may-collect-your-name') !!}</p>
 </article>
 <article style="background:#ffffff;border:1px solid #e3ece9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="width:40px;height:40px;border-radius:10px;background:#e3f8ee;color:#1d7a5c;display:flex;align-items:center;justify-content:center;font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:14px">02</span>
-<h2 style="font-size:20px">How we use your information</h2>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">We use information to respond to inquiries, prepare and compare insurance quotes, support applications and policy administration, communicate with you, improve our services, and comply with legal or regulatory obligations.</p>
+<h2 style="font-size:20px">{!! st('privacy.how-we-use-your-information') !!}</h2>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">{!! st('privacy.we-use-information-to-respond') !!}</p>
 </article>
 <article style="background:#ffffff;border:1px solid #e3ece9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="width:40px;height:40px;border-radius:10px;background:#e3f8ee;color:#1d7a5c;display:flex;align-items:center;justify-content:center;font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:14px">03</span>
-<h2 style="font-size:20px">When information is shared</h2>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">We may share information with insurance carriers, licensed agents, service providers, operational partners, or legal authorities when needed to provide services, process requests, support policies, or meet legal requirements.</p>
+<h2 style="font-size:20px">{!! st('privacy.when-information-is-shared') !!}</h2>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">{!! st('privacy.we-may-share-information-with') !!}</p>
 </article>
 <article style="background:#ffffff;border:1px solid #e3ece9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="width:40px;height:40px;border-radius:10px;background:#e3f8ee;color:#1d7a5c;display:flex;align-items:center;justify-content:center;font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:14px">04</span>
-<h2 style="font-size:20px">Communication choices</h2>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">By submitting your information, you authorize Truckside to contact you by phone, email, SMS, social media, or other channels related to your inquiry or policy needs. You may request to update your preferences or opt out where applicable.</p>
+<h2 style="font-size:20px">{!! st('privacy.communication-choices') !!}</h2>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">{!! st('privacy.by-submitting-your-information-you') !!}</p>
 </article>
 <article style="background:#ffffff;border:1px solid #e3ece9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="width:40px;height:40px;border-radius:10px;background:#e3f8ee;color:#1d7a5c;display:flex;align-items:center;justify-content:center;font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:14px">05</span>
-<h2 style="font-size:20px">Data protection</h2>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">Truckside uses reasonable administrative, technical, and organizational safeguards to protect personal information. No online transmission or storage system can be guaranteed to be completely secure.</p>
+<h2 style="font-size:20px">{!! st('privacy.data-protection') !!}</h2>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">{!! st('privacy.truckside-uses-reasonable-administra') !!}</p>
 </article>
 <article style="background:#ffffff;border:1px solid #e3ece9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="width:40px;height:40px;border-radius:10px;background:#e3f8ee;color:#1d7a5c;display:flex;align-items:center;justify-content:center;font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:14px">06</span>
-<h2 style="font-size:20px">Contact us</h2>
-<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">If you have questions about this Privacy Policy or your personal information, please contact Truckside through the support or contact channels listed on this website.</p>
+<h2 style="font-size:20px">{!! st('privacy.contact-us') !!}</h2>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#3d5a53">{!! st('privacy.if-you-have-questions-about') !!}</p>
 </article>
 </div>
 </section>

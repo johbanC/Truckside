@@ -25,7 +25,7 @@ class LeadController extends Controller
             'type' => ['nullable', 'string', 'max:80'],
             'consent' => ['accepted'],
         ], [
-            'consent.accepted' => 'Please authorize Truckside to contact you so we can follow up.',
+            'consent.accepted' => st_plain('layout.consent-required'),
         ]);
 
         $details = collect($request->except(['_token', 'website', 'full_name', 'phone', 'email', 'state', 'company', 'type', 'consent']))
@@ -54,6 +54,6 @@ class LeadController extends Controller
 
     private function done()
     {
-        return back()->with('lead_ok', "Thanks! We got your request and an advisor will contact you shortly.");
+        return back()->with('lead_ok', st_plain('layout.lead-ok'));
     }
 }

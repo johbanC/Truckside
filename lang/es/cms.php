@@ -22,4 +22,10 @@ return [
     'ghl_webhook' => 'URL del webhook de GoHighLevel',
     'ghl_webhook_help' => 'Cada contacto nuevo del sitio se envía aquí en JSON (crea un workflow con "Inbound Webhook" en GoHighLevel y pega su URL). Vacío lo desactiva.',
     'saved' => 'Guardado', 'save' => 'Guardar cambios',
+    'texts' => 'Textos de las páginas',
+    'page' => 'Página',
+    'texts_help' => 'Edita el texto de cada página en inglés y en español. Si vacías un cuadro (o restauras el texto original) vuelve el texto por defecto. Formato permitido: negrita, cursiva y saltos de línea.',
+    'group_layout' => 'Encabezado, menú y mensajes', 'group_home' => 'Inicio', 'group_about' => 'Sobre nosotros', 'group_services' => 'Servicios',
+    'group_truck_services' => 'Servicios para camioneros', 'group_help' => 'Ayuda y soporte', 'group_get_quote' => 'Pedir una cotización',
+    'group_privacy' => 'Política de privacidad', 'group_terms' => 'Términos y condiciones', 'group_footer' => 'Pie de página',
 ];

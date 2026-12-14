@@ -22,4 +22,10 @@ return [
     'ghl_webhook' => 'GoHighLevel webhook URL',
     'ghl_webhook_help' => 'Every new website contact is posted here as JSON (create an inbound-webhook workflow in GoHighLevel and paste its URL). Empty disables it.',
     'saved' => 'Saved', 'save' => 'Save changes',
+    'texts' => 'Page texts',
+    'page' => 'Page',
+    'texts_help' => 'Edit the text of each page in English and Spanish. Emptying a box (or restoring the original text) brings back the default. Allowed formatting: bold, italic and line breaks.',
+    'group_layout' => 'Header, menu and messages', 'group_home' => 'Home', 'group_about' => 'About Us', 'group_services' => 'Services',
+    'group_truck_services' => 'Truck Services', 'group_help' => 'Help & Support', 'group_get_quote' => 'Get a Quote',
+    'group_privacy' => 'Privacy Policy', 'group_terms' => 'Terms and Conditions', 'group_footer' => 'Footer',
 ];
