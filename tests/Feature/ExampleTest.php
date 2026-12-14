@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\Web\HomeController;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_every_public_page_is_served(): void
     {
         foreach (array_keys(HomeController::PAGES) as $page) {
@@ -38,8 +41,8 @@ class ExampleTest extends TestCase
         $this->get('http://'.config('domains.cotizaciones').'/')->assertRedirect();
     }
 
-    public function test_admin_domain_is_reserved_for_the_future_cms(): void
+    public function test_admin_domain_is_the_website_cms_and_needs_login(): void
     {
-        $this->get('http://'.config('domains.admin').'/')->assertOk()->assertSee('Coming soon');
+        $this->get('http://'.config('domains.admin').'/')->assertRedirect();
     }
 }

@@ -2,9 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 
-// admin.<dominio> queda reservado para el administrador de contenido (CMS) del sitio web.
-// Todavia no existe: por ahora muestra un aviso. La plataforma de cotizaciones (panel del
-// personal) esta en cotizaciones.<dominio>.
+// admin.<dominio>: administrador del sitio web. Las rutas del panel las registra Filament
+// (app/Providers/Filament/CmsPanelProvider.php). Aqui va solo lo auxiliar.
 Route::domain(config('domains.admin'))->group(function () {
-    Route::get('/', fn () => response()->view('web.admin-placeholder'))->name('admin.placeholder');
+    // Idioma del panel (en / es).
+    Route::get('/panel/locale/{locale}', function (string $locale) {
+        abort_unless(in_array($locale, ['en', 'es'], true), 404);
+        if ($user = auth()->user()) {
+            $user->forceFill(['locale' => $locale])->save();
+        }
+
+        return back();
+    })->middleware('auth')->name('cms.locale');
 });

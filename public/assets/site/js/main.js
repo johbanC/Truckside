@@ -51,6 +51,7 @@
           x.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         document.getElementById('qtype').textContent = D.names[+i];
+        var lt = document.getElementById('lead-type'); if (lt) lt.value = D.names[+i];
         document.querySelectorAll('.q-fields').forEach(function (g) {
           g.style.display = g.getAttribute('data-show') === i ? 'contents' : 'none';
         });

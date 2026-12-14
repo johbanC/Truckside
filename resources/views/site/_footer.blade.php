@@ -5,10 +5,9 @@
 <img src="/assets/site/images/truckside-logo.png" alt="Truckside Insurance Agency" style="height:48px;width:auto;align-self:flex-start">
 <p style="margin:0;color:#c9ddd7;font-size:14px;line-height:1.6">Compare trusted insurance carriers, get expert guidance, and find the right coverage for your family or business — all in one place.</p>
 <div style="display:flex;gap:10px">
-<a href="#top" aria-label="Facebook" style="width:36px;height:36px;border-radius:999px;background:#163f37;color:#6ae2ae;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:13px">f</a>
-<a href="#top" aria-label="Instagram" style="width:36px;height:36px;border-radius:999px;background:#163f37;color:#6ae2ae;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:12px">ig</a>
-<a href="#top" aria-label="TikTok" style="width:36px;height:36px;border-radius:999px;background:#163f37;color:#6ae2ae;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:12px">tt</a>
-<a href="#top" aria-label="X" style="width:36px;height:36px;border-radius:999px;background:#163f37;color:#6ae2ae;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:13px">X</a>
+@foreach($social as $label => [$short, $url])
+@if($url)<a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $label }}" style="width:36px;height:36px;border-radius:999px;background:#163f37;color:#6ae2ae;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:12px">{{ $short }}</a>@endif
+@endforeach
 </div>
 </div>
 <nav aria-label="Insurance" style="flex:1 1 150px;display:flex;flex-direction:column;gap:12px">

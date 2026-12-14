@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'go_quotes' => 'Plataforma de cotizaciones',
+    'lead' => 'Contacto', 'leads' => 'Contactos del sitio',
+    'contact' => 'Contacto', 'name' => 'Nombre', 'company' => 'Empresa', 'phone' => 'Teléfono', 'state' => 'Estado', 'type' => 'Interés',
+    'follow_up' => 'Seguimiento', 'status' => 'Estado',
+    'status_new' => 'Nuevo', 'status_contacted' => 'Contactado', 'status_converted' => 'Enviado a cotizaciones', 'status_spam' => 'Spam',
+    'quote' => 'Cotización', 'converted_note' => 'Ya se envió a la plataforma de cotizaciones.',
+    'notes' => 'Notas', 'answers' => 'Respuestas del formulario',
+    'ghl' => 'GoHighLevel', 'ghl_sent' => 'Enviado el :at', 'ghl_none' => 'No enviado (no hay webhook configurado).',
+    'received' => 'Recibido', 'form' => 'Formulario', 'kind_quote' => 'Solicitud de cotización', 'kind_consult' => 'Consulta', 'open' => 'Abrir',
+    'to_quote' => 'Pasar a cotizaciones',
+    'to_quote_help' => 'Crea el cliente (o reutiliza el que tenga el mismo correo o teléfono) y una solicitud nueva con estos datos, sin volver a escribir nada.',
+    'converted' => 'Enviado a la plataforma de cotizaciones.', 'open_quote' => 'Abrir cotización',
+    'settings' => 'Ajustes del sitio',
+    'contact_data' => 'Datos de contacto', 'contact_data_help' => 'Se muestran en el encabezado, el pie y los botones de llamar del sitio. Deja un campo vacío para ocultarlo.',
+    'whatsapp_help' => 'Solo dígitos con código de país. Vacío oculta el botón de WhatsApp.',
+    'address' => 'Dirección',
+    'banner' => 'Barra superior', 'promo_text' => 'Texto de la barra', 'promo_help' => 'Vacío mantiene el texto por defecto: "Get your free insurance quote today".',
+    'social' => 'Redes sociales', 'integrations' => 'Integraciones',
+    'ghl_webhook' => 'URL del webhook de GoHighLevel',
+    'ghl_webhook_help' => 'Cada contacto nuevo del sitio se envía aquí en JSON (crea un workflow con "Inbound Webhook" en GoHighLevel y pega su URL). Vacío lo desactiva.',
+    'saved' => 'Guardado', 'save' => 'Guardar cambios',
+];

@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'go_quotes' => 'Quotes platform',
+    'lead' => 'Contact', 'leads' => 'Website contacts',
+    'contact' => 'Contact', 'name' => 'Name', 'company' => 'Company', 'phone' => 'Phone', 'state' => 'State', 'type' => 'Interest',
+    'follow_up' => 'Follow-up', 'status' => 'Status',
+    'status_new' => 'New', 'status_contacted' => 'Contacted', 'status_converted' => 'Sent to quotes', 'status_spam' => 'Spam',
+    'quote' => 'Quote', 'converted_note' => 'Already sent to the quotes platform.',
+    'notes' => 'Notes', 'answers' => 'Form answers',
+    'ghl' => 'GoHighLevel', 'ghl_sent' => 'Sent on :at', 'ghl_none' => 'Not sent (no webhook configured).',
+    'received' => 'Received', 'form' => 'Form', 'kind_quote' => 'Quote request', 'kind_consult' => 'Consultation', 'open' => 'Open',
+    'to_quote' => 'Send to quotes',
+    'to_quote_help' => 'Creates the client (or reuses the one with the same email or phone) and a new application with these details, so nothing has to be typed again.',
+    'converted' => 'Sent to the quotes platform.', 'open_quote' => 'Open quote',
+    'settings' => 'Site settings',
+    'contact_data' => 'Contact details', 'contact_data_help' => 'Shown in the header, footer and call buttons of the public website. Leave a field empty to hide it.',
+    'whatsapp_help' => 'Digits only with country code. Empty hides the WhatsApp button.',
+    'address' => 'Address',
+    'banner' => 'Top banner', 'promo_text' => 'Banner text', 'promo_help' => 'Empty keeps the default: "Get your free insurance quote today".',
+    'social' => 'Social networks', 'integrations' => 'Integrations',
+    'ghl_webhook' => 'GoHighLevel webhook URL',
+    'ghl_webhook_help' => 'Every new website contact is posted here as JSON (create an inbound-webhook workflow in GoHighLevel and paste its URL). Empty disables it.',
+    'saved' => 'Saved', 'save' => 'Save changes',
+];

@@ -17,7 +17,7 @@
 
 <div style="background:#0c2b25;border-bottom:1px solid #1f4a41">
 <div class="wrap" style="display:flex;align-items:center;justify-content:center;gap:16px;padding-top:8px;padding-bottom:8px;position:relative;flex-wrap:wrap">
-<span style="color:#ffffff;font-size:14px;font-weight:600">Get your <span style="color:#6ae2ae">free insurance quote</span> today</span>
+<span style="color:#ffffff;font-size:14px;font-weight:600">@if($promoText){{ $promoText }}@else Get your <span style="color:#6ae2ae">free insurance quote</span> today @endif</span>
 <a class="btn" href="/get-quote" style="min-height:32px;padding:0 16px;font-size:13px">Free Quote</a>
 </div>
 </div>
@@ -33,6 +33,13 @@
 <a href="{{ $telHref }}" style="font-size:14px;text-decoration:none;color:#ffffff;font-weight:600">{{ $phone ? 'Sales: '.$phone : 'Email us' }}</a>
 </div>
 </header>
+
+@if(session('lead_ok'))
+<div role="status" style="background:#6ae2ae;color:#0c2b25;font-weight:600;text-align:center;padding:14px 20px">{{ session('lead_ok') }}</div>
+@endif
+@if($errors->any())
+<div role="alert" style="background:#fde8e8;color:#7a1d1d;font-weight:600;text-align:center;padding:14px 20px">@foreach($errors->all() as $e){{ $e }} @endforeach</div>
+@endif
 
 @yield('content')
 

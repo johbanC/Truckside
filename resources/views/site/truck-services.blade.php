@@ -207,21 +207,24 @@
 <span style="font-size:15px;color:#c9ddd7;line-height:1.5">Tell us where your business stands, and we will help you identify the next steps.</span>
 </div>
 </div>
-<form style="flex:1 1 600px;background:#ffffff;border:1px solid #e3ece9;border-radius:24px;padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;box-shadow:0 24px 48px rgba(12,43,37,.08)">
-<label class="fld">Full name<input class="inp" type="text"></label>
-<label class="fld">Phone<input class="inp" type="tel"></label>
-<label class="fld">Email<input class="inp" type="email"></label>
-<label class="fld">State<input class="inp" type="text"></label>
-<label class="fld">Do you already have a company?<select class="inp"><option>—</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
-<label class="fld">Do you have a USDOT Number?<select class="inp"><option>—</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
-<label class="fld">Do you have an MC Number?<select class="inp"><option>—</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
-<label class="fld">Number of vehicles<input class="inp" type="number"></label>
-<label class="fld">Vehicle type<input class="inp" type="text"></label>
-<label class="fld">Service needed<select class="inp"><option>—</option><option>Commercial Truck Insurance</option><option>LLC Formation</option><option>USDOT Number</option><option>MC Number</option><option>BOC-3</option><option>UCR</option><option>Motus Update</option><option>Vehicle Registration or Plates</option><option>Trailer or Hitch Services</option><option>I am not sure</option></select></label>
-<label class="fld" style="grid-column:1 / -1">Best date and time to contact you<input class="inp" type="datetime-local" style="max-width:320px"></label>
-<label style="grid-column:1 / -1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#3d5a53;line-height:1.5"><input type="checkbox" style="width:18px;height:18px;margin-top:1px;accent-color:#1d7a5c">I authorize Truckside to contact me about this request. I am not subscribing to promotional SMS campaigns.</label>
+<form method="POST" action="/leads/consult" style="flex:1 1 600px;background:#ffffff;border:1px solid #e3ece9;border-radius:24px;padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;box-shadow:0 24px 48px rgba(12,43,37,.08)">
+@csrf
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<input type="hidden" name="type" value="Truck services consultation">
+<label class="fld">Full name<input name="full_name" required class="inp" type="text"></label>
+<label class="fld">Phone<input name="phone" required class="inp" type="tel"></label>
+<label class="fld">Email<input name="email" class="inp" type="email"></label>
+<label class="fld">State<input name="state" class="inp" type="text"></label>
+<label class="fld">Do you already have a company?<select name="has_company" class="inp"><option value="">—</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+<label class="fld">Do you have a USDOT Number?<select name="has_usdot" class="inp"><option value="">—</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+<label class="fld">Do you have an MC Number?<select name="has_mc" class="inp"><option value="">—</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+<label class="fld">Number of vehicles<input name="vehicles" class="inp" type="number"></label>
+<label class="fld">Vehicle type<input name="vehicle_type" class="inp" type="text"></label>
+<label class="fld">Service needed<select name="service" class="inp"><option value="">—</option><option>Commercial Truck Insurance</option><option>LLC Formation</option><option>USDOT Number</option><option>MC Number</option><option>BOC-3</option><option>UCR</option><option>Motus Update</option><option>Vehicle Registration or Plates</option><option>Trailer or Hitch Services</option><option>I am not sure</option></select></label>
+<label class="fld" style="grid-column:1 / -1">Best date and time to contact you<input name="contact_at" class="inp" type="datetime-local" style="max-width:320px"></label>
+<label style="grid-column:1 / -1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#3d5a53;line-height:1.5"><input type="checkbox" name="consent" value="1" required style="width:18px;height:18px;margin-top:1px;accent-color:#1d7a5c">I authorize Truckside to contact me about this request. I am not subscribing to promotional SMS campaigns.</label>
 <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-<button type="button" class="btn">Book My 15 Minutes →</button>
+<button type="submit" class="btn">Book My 15 Minutes →</button>
 <span style="font-size:12px;color:#4a6a62">Submitting this request does not activate insurance coverage or guarantee a price. <a href="/privacy-policy" style="color:#1d7a5c">Privacy Policy</a></span>
 </div>
 </form>

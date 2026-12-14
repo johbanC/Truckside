@@ -65,6 +65,12 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
+        // El administrador del sitio web (admin.<dominio>) es para admins y agentes;
+        // los usuarios de solo lectura solo ven la plataforma de cotizaciones.
+        if ($panel->getId() === 'cms') {
+            return $this->canWrite();
+        }
+
         return in_array($this->role, self::ROLES, true);
     }
 }

@@ -39,36 +39,39 @@
 <button type="button" class="js-qtab" data-i="2" role="tab" aria-selected="false" style="min-height:52px;border-radius:12px;border:0;font:600 14px Inter,sans-serif;cursor:pointer;background:transparent;color:#c9ddd7">Life Insurance</button>
 
 </div>
-<form style="background:#ffffff;border:1px solid #e3ece9;border-radius:24px;padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;box-shadow:0 24px 48px rgba(12,43,37,.08)">
+<form method="POST" action="/leads/quote" style="background:#ffffff;border:1px solid #e3ece9;border-radius:24px;padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;box-shadow:0 24px 48px rgba(12,43,37,.08)">
+@csrf
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<input type="hidden" name="type" id="lead-type" value="Commercial Truck">
 <div style="grid-column:1 / -1;display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid #e3ece9"><span style="width:30px;height:30px;border-radius:999px;background:#6ae2ae;display:flex;align-items:center;justify-content:center;font-weight:800">✓</span><h3 style="font-size:20px"><span id="qtype">Commercial Truck</span></h3></div>
-<label class="fld">Full name *<input class="inp" type="text"></label>
-<label class="fld">Phone number *<input class="inp" type="tel"></label>
-<label class="fld">Email address *<input class="inp" type="email"></label>
-<label class="fld">State of operation *<select class="inp"><option>Select an option</option><option>FL</option><option>TX</option></select></label>
+<label class="fld">Full name *<input name="full_name" required class="inp" type="text"></label>
+<label class="fld">Phone number *<input name="phone" required class="inp" type="tel"></label>
+<label class="fld">Email address *<input name="email" required class="inp" type="email"></label>
+<label class="fld">State of operation *<select name="state" required class="inp"><option value="">Select an option</option><option>FL</option><option>TX</option></select></label>
 <div class="q-fields" data-show="0" style="display:contents">
-<label class="fld">Company name (optional)<input class="inp" type="text"></label>
-<label class="fld">Type of operation *<select class="inp"><option>Select an option</option><option>Owner-operator</option><option>Fleet</option><option>New Venture</option></select></label>
-<label class="fld">Number of trucks / trailers *<select class="inp"><option>Select an option</option><option>1</option><option>2–4</option><option>5–10</option><option>11 or more</option></select></label>
-<label class="fld">Preferred language<select class="inp"><option>Select an option</option><option>Español</option><option>English</option></select></label>
+<label class="fld">Company name (optional)<input name="company" class="inp" type="text"></label>
+<label class="fld">Type of operation *<select name="operation_type" class="inp"><option value="">Select an option</option><option>Owner-operator</option><option>Fleet</option><option>New Venture</option></select></label>
+<label class="fld">Number of trucks / trailers *<select name="fleet_size" class="inp"><option value="">Select an option</option><option>1</option><option>2–4</option><option>5–10</option><option>11 or more</option></select></label>
+<label class="fld">Preferred language<select name="language" class="inp"><option value="">Select an option</option><option>Español</option><option>English</option></select></label>
 </div>
 <div class="q-fields" data-show="1" style="display:none">
-<label class="fld">Household size *<select class="inp"><option>Select an option</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
+<label class="fld">Household size *<select name="household_size" class="inp"><option value="">Select an option</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></label>
 </div>
 <div class="q-fields" data-show="2" style="display:none">
-<label class="fld">Desired coverage amount *<select class="inp"><option>Select an option</option><option>$50,000–$100,000</option><option>$100,001–$250,000</option><option>$250,001–$500,000</option><option>$500,001 or more</option></select></label>
+<label class="fld">Desired coverage amount *<select name="coverage_amount" class="inp"><option value="">Select an option</option><option>$50,000–$100,000</option><option>$100,001–$250,000</option><option>$250,001–$500,000</option><option>$500,001 or more</option></select></label>
 </div>
-<label class="fld">Best time to contact you<select class="inp"><option>Select an option</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
-<label class="fld">Preferred contact method<select class="inp"><option>Select an option</option><option>Phone call</option><option>Email</option></select></label>
+<label class="fld">Best time to contact you<select name="best_time" class="inp"><option value="">Select an option</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+<label class="fld">Preferred contact method<select name="contact_method" class="inp"><option value="">Select an option</option><option>Phone call</option><option>Email</option></select></label>
 <div class="q-fields" data-show="0" style="display:contents">
 <fieldset style="grid-column:1 / -1;border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
 <legend style="font-size:13px;font-weight:600;margin-bottom:10px">Coverages to review (optional)</legend>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Liability</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Motor Truck Cargo (MTC)</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Bobtail / Non-Trucking Liability</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Umbrella / Excess</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Physical Damage (PD)</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Trailer Interchange (TI)</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">General Liability</label><label class="chk"><input type="checkbox" style="width:18px;height:18px;accent-color:#1d7a5c">Workers' Compensation</label>
+<label class="chk"><input type="checkbox" name="coverages[]" value="Liability" style="width:18px;height:18px;accent-color:#1d7a5c">Liability</label><label class="chk"><input type="checkbox" name="coverages[]" value="Motor Truck Cargo (MTC)" style="width:18px;height:18px;accent-color:#1d7a5c">Motor Truck Cargo (MTC)</label><label class="chk"><input type="checkbox" name="coverages[]" value="Bobtail / Non-Trucking Liability" style="width:18px;height:18px;accent-color:#1d7a5c">Bobtail / Non-Trucking Liability</label><label class="chk"><input type="checkbox" name="coverages[]" value="Umbrella / Excess" style="width:18px;height:18px;accent-color:#1d7a5c">Umbrella / Excess</label><label class="chk"><input type="checkbox" name="coverages[]" value="Physical Damage (PD)" style="width:18px;height:18px;accent-color:#1d7a5c">Physical Damage (PD)</label><label class="chk"><input type="checkbox" name="coverages[]" value="Trailer Interchange (TI)" style="width:18px;height:18px;accent-color:#1d7a5c">Trailer Interchange (TI)</label><label class="chk"><input type="checkbox" name="coverages[]" value="General Liability" style="width:18px;height:18px;accent-color:#1d7a5c">General Liability</label><label class="chk"><input type="checkbox" name="coverages[]" value="Workers' Compensation" style="width:18px;height:18px;accent-color:#1d7a5c">Workers' Compensation</label>
 </div>
 </fieldset>
 </div>
-<label style="grid-column:1 / -1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#3d5a53;line-height:1.5"><input type="checkbox" style="width:18px;height:18px;margin-top:1px;accent-color:#1d7a5c">I authorize Truckside to contact me about this quote request. I am not subscribing to promotional SMS campaigns.</label>
-<button type="button" class="btn" style="grid-column:1 / -1;width:100%">Request my quote</button>
+<label style="grid-column:1 / -1;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#3d5a53;line-height:1.5"><input type="checkbox" name="consent" value="1" required style="width:18px;height:18px;margin-top:1px;accent-color:#1d7a5c">I authorize Truckside to contact me about this quote request. I am not subscribing to promotional SMS campaigns.</label>
+<button type="submit" class="btn" style="grid-column:1 / -1;width:100%">Request my quote</button>
 <span style="grid-column:1 / -1;font-size:12px;color:#4a6a62">Submitting this form does not activate a policy or guarantee a price. <a href="/privacy-policy" style="color:#1d7a5c">Privacy Policy</a></span>
 </form>
 </div>
