@@ -1,0 +1,63 @@
+/* Truckside — estilos compartidos */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/inter-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Rethink Sans';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/rethink-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Rethink Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/rethink-sans-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Rethink Sans';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/rethink-sans-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Rethink Sans';font-style:normal;font-weight:800;font-display:swap;src:url('../fonts/rethink-sans-latin-800-normal.woff2') format('woff2')}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0c2b25;background:#ffffff}
+a{color:#0c2b25}
+a:hover{color:#1d5c4f}
+h1,h2,h3{font-family:'Rethink Sans',Inter,sans-serif;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:#6ae2ae;color:#0c2b25;font-weight:700;text-decoration:none;font-size:15px;border:0}
+.btn:hover{background:#8ff0c4;color:#0c2b25}
+.btn-out{background:#ffffff;border:1px solid #cfe0db;color:#0c2b25}
+.btn-out:hover{background:#f2f8f6}
+.pill{display:inline-block;background:#e3f8ee;color:#1d7a5c;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ph{color:#6f938a;font-size:12px}
+.flink{color:#c9ddd7;text-decoration:none;font-size:14px}
+.flink:hover{color:#6ae2ae}
+.grad{background:linear-gradient(90deg,#6ae2ae,#d8fbe9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+summary{list-style:none}
+.carbon{position:relative;isolation:isolate}
+.carbon::before{content:'';position:absolute;inset:0;background:url(../textures/carbon-fiber.png) center/cover;mix-blend-mode:soft-light;opacity:1;z-index:-1;pointer-events:none}
+summary::-webkit-details-marker{display:none}
+.eb{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1d7a5c}
+.ck{width:22px;height:22px;border-radius:999px;background:#6ae2ae;color:#0c2b25;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.topo{isolation:isolate}
+.topo::before{content:'';position:absolute;inset:0;background:url(../textures/topographic.png) center/744px repeat;mix-blend-mode:screen;opacity:.55;z-index:-1;pointer-events:none}
+.asphalt{position:relative;isolation:isolate}
+.asphalt::before{content:'';position:absolute;inset:0;background:url(../textures/concrete.png) center/cover;mix-blend-mode:soft-light;z-index:-1;pointer-events:none}
+.metal{position:relative;isolation:isolate}
+.metal::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(12,43,37,.35),rgba(12,43,37,.35)),url(../textures/brushed-metal.png) center/cover;z-index:-1;pointer-events:none}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #2c5a50;background:rgba(255,255,255,.04);color:#ffffff;font-weight:600;font-size:15px;text-decoration:none}
+.ghost:hover{color:#6ae2ae}
+.ico{width:48px;height:48px;border-radius:12px;background:#6ae2ae;display:flex;align-items:center;justify-content:center;flex:none}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{min-height:44px;border:1px solid #cfe0db;border-radius:10px;padding:0 12px;font:400 14px Inter,sans-serif;color:#0c2b25;background:#ffffff;box-sizing:border-box;width:100%}
+.ccard{background:#ffffff;border:1px solid #e3ece9;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;border:1px solid #e3ece9;border-radius:10px;padding:12px 14px}
+
+/* Ajustes para tablet y móvil */
+img,video{max-width:100%}
+@media (max-width:900px){
+  [style*="grid-template-columns"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important}
+  [style*="flex:1 1"],[style*="flex:0 1"]{flex-basis:100%!important;min-width:0}
+  h1{font-size:44px!important}
+  h2{font-size:34px!important}
+  [style*="font-size:120px"]{font-size:72px!important}
+  [style*="position:absolute;right:24px;min-height:32px"]{position:static!important}
+  [style*="right:-12px"]{right:12px!important}
+}
+@media (max-width:560px){
+  [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+  h1{font-size:36px!important}
+  h2{font-size:28px!important}
+  [style*="font-size:120px"]{font-size:56px!important}
+  [style*="padding:104px"],[style*="padding:96px"],[style*="padding:120px"]{padding-top:64px!important;padding-bottom:64px!important}
+  [style*="padding:36px"],[style*="padding:40px"]{padding:22px!important}
+}

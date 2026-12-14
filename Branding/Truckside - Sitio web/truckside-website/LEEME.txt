@@ -1,0 +1,42 @@
+TRUCKSIDE INSURANCE AGENCY — SITIO WEB (archivos para montaje)
+================================================================
+
+Sitio estático en HTML + CSS + JavaScript, sin dependencias externas. Basta con subir
+toda la carpeta al servidor; "index.html" es la página de inicio.
+
+PÁGINAS
+  index.html ................ Home
+  about-us.html ............. About Us
+  services.html ............. Services (Commercial Truck Insurance)
+  truck-services.html ....... Truck Services
+  help-support.html ......... Help & Support
+  get-quote.html ............ Get a Quote
+  privacy-policy.html ....... Privacy Policy
+  terms-and-conditions.html . Terms and Conditions
+
+CARPETAS
+  assets/css/styles.css ..... Estilos compartidos (tipografías, botones, texturas, ajustes móviles)
+  assets/js/main.js ......... Interacciones: palabra rotativa del hero, pestañas de "One Agency"
+                              y selector de tipo de seguro en Get a Quote
+  assets/fonts/ ............. Rethink Sans e Inter (woff2, licencia SIL OFL, autoalojadas)
+  assets/images/ ............ Logo y fotografías
+  assets/textures/ .......... Texturas de marca (fibra de carbono, metal cepillado, concreto, topográfica)
+  assets/videos/ ............ Videos de fondo del home (hero y CTA final)
+
+MARCA
+  Colores: #0c2b25 (verde oscuro), #6ae2ae (verde menta), #ffffff
+  Tipografías: Rethink Sans (títulos) e Inter (textos)
+
+PENDIENTES PARA EL MONTAJE
+  1. Formularios (Get a Quote y consulta gratuita en Truck Services): son solo diseño; hay que
+     conectarlos al CRM o servicio de correo que se use. Los botones no envían datos.
+  2. Correo de soporte: se usó support@truckside.com como provisional. Confirmar el correo real.
+  3. Teléfono en Get a Quote: (713) 332-1286, tomado del sitio anterior. El resto del sitio usa
+     el de ventas +1 (754) 290-0308. Confirmar.
+  4. Enlaces de redes sociales del footer y "Careers": apuntan a "#top"; poner las URL reales.
+  5. Menús desplegables "Services" y "Help & Support" y el selector de idioma (English/EN):
+     son visuales; el desplegable y la versión en español no están implementados.
+  6. Texto de consentimiento del footer: dice "Truckside"; confirmar el nombre legal de la empresa.
+  7. Enlaces "Official FMCSA guidance", "Official UCR website", etc. en Truck Services: poner las URL oficiales.
+  8. Fotografías: verificar las licencias de uso de las imágenes de stock antes de publicar.
+  9. SEO: agregar meta descriptions, Open Graph y favicon definitivo según la estrategia del sitio.

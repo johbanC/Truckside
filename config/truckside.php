@@ -9,6 +9,8 @@ return [
     'agency_phone' => env('TRUCKSIDE_AGENCY_PHONE', ''),
     'agency_phone_tel' => env('TRUCKSIDE_AGENCY_PHONE_TEL', ''),
     'agency_email' => env('TRUCKSIDE_AGENCY_EMAIL', 'info@trucksideinsurance.com'),
+    // Solo digitos con codigo de pais, ej. 17135551234. Vacio = no se muestra el boton de WhatsApp.
+    'agency_whatsapp' => env('TRUCKSIDE_AGENCY_WHATSAPP', ''),
     'agency_address' => env('TRUCKSIDE_AGENCY_ADDRESS', ''),
     'agency_website' => env('TRUCKSIDE_AGENCY_WEBSITE', 'https://trucksideinsurance.com'),
 

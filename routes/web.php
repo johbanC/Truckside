@@ -7,10 +7,8 @@ use Illuminate\Support\Facades\Route;
 // por eso atiende el dominio principal, www y 127.0.0.1.
 Route::get('/', HomeController::class)->name('web.home');
 
-// Selector de idioma (en / es). Se guarda en la sesion; el predeterminado es ingles.
-Route::get('/lang/{locale}', function (string $locale) {
-    abort_unless(in_array($locale, ['en', 'es'], true), 404);
-    session(['web_locale' => $locale]);
-
-    return redirect()->route('web.home');
-})->name('web.locale');
+foreach (array_keys(HomeController::PAGES) as $page) {
+    if ($page !== '/') {
+        Route::get('/'.$page, fn () => app(HomeController::class)($page))->name('web.'.$page);
+    }
+}
