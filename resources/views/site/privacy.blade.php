@@ -1,6 +1,5 @@
 @extends('site.layout')
 
-@section('title', 'Privacy Policy | Truckside')
 @section('active', 'privacy-policy')
 
 @section('content')

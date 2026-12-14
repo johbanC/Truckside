@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 // app/Providers/Filament/AdminPanelProvider.php) vive en la raiz de este dominio; aqui van
 // los enlaces con token para el cliente y las rutas auxiliares.
 Route::domain(config('domains.cotizaciones'))->group(function () {
+    // Panel interno: nunca debe aparecer en buscadores.
+    Route::get('/robots.txt', fn () => response("User-agent: *\nDisallow: /\n", 200, ['Content-Type' => 'text/plain']));
+
     // Idioma del panel (en / es).
     Route::get('/panel/locale/{locale}', function (string $locale) {
         abort_unless(in_array($locale, ['en', 'es'], true), 404);

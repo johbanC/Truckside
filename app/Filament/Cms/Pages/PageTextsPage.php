@@ -46,6 +46,7 @@ class PageTextsPage extends Page implements HasForms
     public static function groupLabels(): array
     {
         $labels = [
+            'seo' => __('cms.group_seo'),
             'layout' => __('cms.group_layout'),
             'home' => __('cms.group_home'),
             'about' => __('cms.group_about'),

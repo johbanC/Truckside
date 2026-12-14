@@ -575,4 +575,23 @@ return [
     'home.hero-word-fleets' => 'Flotas',
     'home.hero-word-operators' => 'Operadores',
     'home.hero-word-routes' => 'Rutas',
+
+    // ---- seo (titulo y descripcion para buscadores y redes) ----
+    'seo.index-title' => 'Seguro para camiones comerciales, dueños-operadores y flotas | Truckside',
+    'seo.index-description' => 'Seguro para camiones comerciales, dueños-operadores y flotas. Compara aseguradoras confiables y pide una cotización gratis con Truckside.',
+    'seo.about-us-title' => 'Sobre Truckside | Asesores de seguros para transporte',
+    'seo.about-us-description' => 'Conoce a los asesores con licencia de Truckside: asesoría clara, mejor cobertura y servicio ágil para camioneros y negocios en crecimiento.',
+    'seo.services-title' => 'Servicios de seguro para camiones comerciales | Truckside',
+    'seo.services-description' => 'Responsabilidad civil, carga, daño físico y más. Conoce los servicios de seguro para camiones comerciales de Truckside para dueños-operadores y flotas.',
+    'seo.truck-services-title' => 'Servicios para camioneros: USDOT, MC, BOC-3, UCR y registro | Truckside',
+    'seo.truck-services-description' => 'Más que un seguro: ayuda con la formación de LLC, números USDOT y MC, BOC-3, UCR, Motus y registro de vehículos, en inglés o español.',
+    'seo.help-support-title' => 'Ayuda y soporte | Truckside',
+    'seo.help-support-description' => 'Recibe ayuda con cotizaciones, pólizas, certificados de seguro y reclamos de un asesor real de Truckside, en inglés o español.',
+    'seo.get-quote-title' => 'Cotización gratis de seguro para camiones comerciales | Truckside',
+    'seo.get-quote-description' => 'Pide una cotización gratis y sin compromiso de seguro para camiones comerciales. Compara opciones de aseguradoras confiables con Truckside.',
+    'seo.privacy-policy-title' => 'Política de privacidad | Truckside',
+    'seo.privacy-policy-description' => 'Cómo Truckside recopila, usa, protege y comparte la información que entregas por nuestro sitio web, formularios y comunicaciones.',
+    'seo.terms-and-conditions-title' => 'Términos y condiciones | Truckside',
+    'seo.terms-and-conditions-description' => 'Los términos y condiciones para usar el sitio web de Truckside, pedir cotizaciones y comunicarte con nuestro equipo.',
+    'seo.site-name' => 'Truckside Insurance Agency',
 ];

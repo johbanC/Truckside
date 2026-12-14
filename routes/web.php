@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\LeadController;
 use App\Http\Middleware\SetSiteLocale;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 
 // Sitio publico. Se carga despues de admin y cotizaciones (ver bootstrap/app.php),
 // por eso atiende el dominio principal, www y 127.0.0.1.
@@ -30,3 +31,16 @@ Route::get('/lang/{locale}', function (string $locale) {
 
     return back(fallback: '/');
 })->name('web.locale');
+
+// Buscadores: el sitio publico se indexa; admin. y cotizaciones. no (ver routes/admin.php y cotizaciones.php).
+Route::get('/robots.txt', function () {
+    return response("User-agent: *\nAllow: /\nDisallow: /leads/\nDisallow: /lang/\n\nSitemap: ".URL::to('/sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']);
+});
+
+Route::get('/sitemap.xml', function () {
+    $urls = collect(array_keys(HomeController::PAGES))
+        ->map(fn ($page) => '  <url><loc>'.e(URL::to($page === '/' ? '/' : '/'.$page)).'</loc></url>')
+        ->implode("\n");
+
+    return response("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n".$urls."\n</urlset>\n", 200, ['Content-Type' => 'application/xml']);
+});

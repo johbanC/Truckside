@@ -1,6 +1,5 @@
 @extends('site.layout')
 
-@section('title', 'Get a Free Commercial Truck Insurance Quote | Truckside')
 @section('active', 'get-quote')
 
 @section('content')

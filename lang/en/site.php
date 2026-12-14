@@ -575,4 +575,23 @@ return [
     'home.hero-word-fleets' => 'Fleets',
     'home.hero-word-operators' => 'Operators',
     'home.hero-word-routes' => 'Routes',
+
+    // ---- seo (titulo y descripcion para buscadores y redes) ----
+    'seo.index-title' => 'Commercial Truck Insurance for Owner-Operators & Fleets | Truckside',
+    'seo.index-description' => 'Commercial truck insurance for owner-operators and fleets. Compare trusted carriers, get expert guidance and a free quote from Truckside Insurance Agency.',
+    'seo.about-us-title' => 'About Truckside | Trucking Insurance Advisors',
+    'seo.about-us-description' => 'Meet the licensed advisors behind Truckside: clear advice, smarter coverage and responsive service for truckers and growing businesses.',
+    'seo.services-title' => 'Commercial Truck Insurance Services | Truckside',
+    'seo.services-description' => 'Liability, cargo, physical damage and more. Explore Truckside\'s commercial truck insurance services for owner-operators and fleets.',
+    'seo.truck-services-title' => 'Truck Services: USDOT, MC, BOC-3, UCR & Registration | Truckside',
+    'seo.truck-services-description' => 'Beyond insurance: help with LLC formation, USDOT and MC numbers, BOC-3, UCR, Motus updates and vehicle registration, in English or Spanish.',
+    'seo.help-support-title' => 'Help & Support | Truckside',
+    'seo.help-support-description' => 'Get help with quotes, policies, certificates of insurance and claims from a real Truckside advisor, in English or Spanish.',
+    'seo.get-quote-title' => 'Get a Free Commercial Truck Insurance Quote | Truckside',
+    'seo.get-quote-description' => 'Request a free, no-obligation commercial truck insurance quote. Compare options from trusted carriers with Truckside.',
+    'seo.privacy-policy-title' => 'Privacy Policy | Truckside',
+    'seo.privacy-policy-description' => 'How Truckside collects, uses, protects and shares the information you provide through our website, forms and communications.',
+    'seo.terms-and-conditions-title' => 'Terms and Conditions | Truckside',
+    'seo.terms-and-conditions-description' => 'The terms and conditions for using the Truckside website, requesting quotes and communicating with our team.',
+    'seo.site-name' => 'Truckside Insurance Agency',
 ];

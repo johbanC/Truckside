@@ -28,4 +28,11 @@ return [
     'group_layout' => 'Encabezado, menú y mensajes', 'group_home' => 'Inicio', 'group_about' => 'Sobre nosotros', 'group_services' => 'Servicios',
     'group_truck_services' => 'Servicios para camioneros', 'group_help' => 'Ayuda y soporte', 'group_get_quote' => 'Pedir una cotización',
     'group_privacy' => 'Política de privacidad', 'group_terms' => 'Términos y condiciones', 'group_footer' => 'Pie de página',
+    'group_seo' => 'SEO: títulos y descripciones',
+    'media' => 'Fotos y videos',
+    'media_help' => 'Reemplaza cualquier foto o video del sitio. Si quitas tu archivo, vuelve el original. Usa fotos horizontales; el sitio las recorta para que encajen.',
+    'current' => 'Actual',
+    'replace' => 'Reemplazar con',
+    'image_help' => 'JPG, PNG o WebP, hasta 8 MB. Consejo: menos de 300 KB carga más rápido.',
+    'video_help' => 'MP4 o WebM, hasta 40 MB, sin sonido y corto (10–20 s). Comprímelo antes para que cargue rápido.',
 ];

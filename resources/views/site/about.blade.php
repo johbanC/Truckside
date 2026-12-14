@@ -1,6 +1,5 @@
 @extends('site.layout')
 
-@section('title', 'About Truckside | Trucking Insurance Advisors')
 @section('active', 'about-us')
 
 @section('content')
@@ -29,7 +28,7 @@
 </div>
 </div>
 <div style="flex:1 1 440px;position:relative;padding-bottom:40px">
-<img src="/assets/site/images/about-strategy-partner.jpg" alt="Smiling Truckside advisor with a headset at her desk" style="display:block;width:100%;height:400px;object-fit:cover;object-position:62% 35%;border-radius:24px;box-shadow:0 24px 48px rgba(12,43,37,.15)">
+<img src="{{ site_media('about-strategy-partner') }}" alt="Smiling Truckside advisor with a headset at her desk" style="display:block;width:100%;height:400px;object-fit:cover;object-position:62% 35%;border-radius:24px;box-shadow:0 24px 48px rgba(12,43,37,.15)">
 <div style="position:absolute;right:-12px;bottom:0;background:#ffffff;border-radius:16px;box-shadow:0 20px 40px rgba(12,43,37,.16);padding:18px 22px;display:flex;gap:14px;align-items:center">
 <span class="ck">✓</span><span style="display:flex;flex-direction:column"><strong style="font-family:'Rethink Sans',sans-serif;font-size:17px">{!! st('about.strategy-partner') !!}</strong><span style="font-size:13px;color:#4a6a62">{!! st('about.smarter-protection-clear-advice') !!}</span></span>
 </div>
@@ -52,7 +51,7 @@
 <div style="display:flex;gap:14px;align-items:center;background:rgba(22,63,55,.85);border:1px solid #1f4a41;border-radius:16px;padding:20px 22px;font-weight:600;font-size:15px"><span class="ck">✓</span>{!! st('about.licensed-advisors-with-deep-industry') !!}</div>
 <div style="display:flex;gap:14px;align-items:center;background:rgba(22,63,55,.85);border:1px solid #1f4a41;border-radius:16px;padding:20px 22px;font-weight:600;font-size:15px"><span class="ck">✓</span>{!! st('about.a-fully-digital-experience-with') !!}</div>
 </div>
-<img src="/assets/site/images/about-virtual-meeting.jpg" alt="Truckside advisor on a video call with a trucker" style="display:block;width:100%;height:440px;object-fit:cover;object-position:center 45%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
+<img src="{{ site_media('about-virtual-meeting') }}" alt="Truckside advisor on a video call with a trucker" style="display:block;width:100%;height:440px;object-fit:cover;object-position:center 45%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
 </div>
 </section>
 
@@ -96,7 +95,7 @@
 <section class="carbon" style="background:#0c2b25;color:#ffffff;padding:104px 0">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div style="flex:1 1 440px;position:relative;padding-bottom:40px">
-<img src="/assets/site/images/about-personal-advice.webp" alt="A Truckside advisor providing personalized insurance guidance" style="display:block;width:100%;height:420px;object-fit:cover;object-position:center 35%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
+<img src="{{ site_media('about-personal-advice') }}" alt="A Truckside advisor providing personalized insurance guidance" style="display:block;width:100%;height:420px;object-fit:cover;object-position:center 35%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
 <div style="position:absolute;right:-12px;bottom:0;background:rgba(255,255,255,.96);color:#0c2b25;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.3);padding:18px 22px;display:flex;gap:14px;align-items:center">
 <span class="ck">✓</span><span style="display:flex;flex-direction:column"><strong style="font-family:'Rethink Sans',sans-serif;font-size:17px">{!! st('about.florida-texas') !!}</strong><span style="font-size:13px;color:#4a6a62">{!! st('about.licensed-service-personal-attention') !!}</span></span>
 </div>

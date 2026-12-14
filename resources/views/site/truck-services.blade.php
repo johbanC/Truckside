@@ -1,6 +1,5 @@
 @extends('site.layout')
 
-@section('title', 'Truck Services: USDOT, MC, BOC-3, UCR & Registration | Truckside')
 @section('active', 'truck-services')
 
 @section('content')
@@ -14,7 +13,7 @@
 <div style="border-left:3px solid #6ae2ae;padding-left:16px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:15px">{!! st('truck-services.free-15-minute-initial-consultation') !!}</strong><span style="font-size:14px;color:#9fc0b6">{!! st('truck-services.tell-us-where-your-business') !!}</span></div>
 </div>
 <div style="flex:1 1 400px;position:relative;padding-bottom:36px">
-<img src="/assets/site/images/truck-services-hero.jpg" alt="Smiling truck driver in front of his blue tanker truck" style="display:block;width:100%;height:400px;object-fit:cover;object-position:60% 20%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
+<img src="{{ site_media('truck-services-hero') }}" alt="Smiling truck driver in front of his blue tanker truck" style="display:block;width:100%;height:400px;object-fit:cover;object-position:60% 20%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
 <div style="position:absolute;left:24px;right:24px;bottom:0;background:rgba(12,43,37,.92);border:1px solid #2c5a50;border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center">
 <span style="width:40px;height:40px;border-radius:10px;background:#6ae2ae;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0c2b25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"></path></svg></span>
 <span style="display:flex;flex-direction:column;gap:2px"><span class="eb" style="color:#6ae2ae;font-size:11px">{!! st('truck-services.complete-support-for-truckers') !!}</span><strong style="font-size:15px">{!! st('truck-services.insurance-registration-business-supp') !!}</strong></span>

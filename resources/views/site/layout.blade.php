@@ -1,17 +1,29 @@
+@php
+    $active = trim($__env->yieldContent('active'));
+    $canonical = rtrim(config('app.url'), '/').'/'.ltrim(request()->path() === '/' ? '' : request()->path(), '/');
+@endphp
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title')</title>
-<meta name="description" content="@yield('description', 'Liability, cargo and physical damage for owner-operators and small fleets. One call, a real agent, a quote you understand.')">
+<title>{{ st_plain('seo.'.$active.'-title') }}</title>
+<meta name="description" content="{{ st_plain('seo.'.$active.'-description') }}">
+<link rel="canonical" href="{{ $canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ st_plain('seo.site-name') }}">
+<meta property="og:title" content="{{ st_plain('seo.'.$active.'-title') }}">
+<meta property="og:description" content="{{ st_plain('seo.'.$active.'-description') }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:image" content="{{ url(site_media('og-image')) }}">
+<meta property="og:locale" content="{{ app()->getLocale() === 'es' ? 'es_US' : 'en_US' }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="/assets/site/css/styles.css">
 </head>
 <body>
 @php
     $nav = ['index' => ['/', st_plain('layout.nav-home')], 'about-us' => ['/about-us', st_plain('layout.nav-about')], 'services' => ['/services', st_plain('layout.nav-services')], 'help-support' => ['/help-support', st_plain('layout.nav-help')]];
-    $active = trim($__env->yieldContent('active'));
 @endphp
 <div style="width:100%">
 
@@ -25,7 +37,7 @@
 
 <header style="background:#0c2b25">
 <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
-<a href="/" style="display:flex"><img src="/assets/site/images/truckside-logo.png" alt="Truckside commercial truck insurance agency" style="height:44px;width:auto;display:block"></a>
+<a href="/" style="display:flex"><img src="{{ site_media('truckside-logo') }}" alt="Truckside commercial truck insurance agency" style="height:44px;width:auto;display:block"></a>
 <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;font-weight:500;font-size:14px">
 @foreach($nav as $key => [$href, $label])
 <a href="{{ $href }}" @if($active === $key) aria-current="page" @endif style="text-decoration:none;color:{{ $active === $key ? '#6ae2ae' : '#ffffff' }};{{ $active === $key ? 'font-weight:700' : '' }}">{{ $label }}</a>

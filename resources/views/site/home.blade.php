@@ -1,11 +1,10 @@
 @extends('site.layout')
 
-@section('title', 'Commercial Truck Insurance for Owner-Operators & Fleets | Truckside')
 @section('active', 'index')
 
 @section('content')
 <section id="top" style="position:relative;overflow:hidden;background:#0c2b25;color:#ffffff;min-height:720px;display:flex;align-items:center">
-<video autoplay muted loop playsinline src="/assets/site/videos/hero-home.mp4" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+<video autoplay muted loop playsinline src="{{ site_media('hero-home') }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,43,37,.9) 0%,rgba(12,43,37,.55) 55%,rgba(12,43,37,.25) 100%)"></div>
 <div class="wrap" style="position:relative;width:100%;display:flex;flex-direction:column;gap:22px;padding-top:80px;padding-bottom:96px">
 <a href="#quote" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:1px solid #2c5a50;background:rgba(12,43,37,.6);border-radius:999px;padding:8px 8px 8px 16px;color:#ffffff;text-decoration:none;font-size:14px"><span style="width:8px;height:8px;border-radius:999px;background:#6ae2ae"></span>{!! st('home.how-much-can-i-save') !!} <span style="width:28px;height:28px;border-radius:999px;border:1px solid #2c5a50;display:inline-flex;align-items:center;justify-content:center">→</span></a>
@@ -21,14 +20,14 @@
 <section style="background:#ffffff;padding:56px 0 24px">
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px">
 <article style="position:relative;min-height:400px;border-radius:24px;overflow:hidden;background:#163f37;box-shadow:0 24px 48px rgba(12,43,37,.18);display:flex">
-<img src="/assets/site/images/home-testimonial-driver.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scaleX(-1)">
+<img src="{{ site_media('home-testimonial-driver') }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scaleX(-1)">
 <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:40px;background:linear-gradient(90deg,rgba(12,43,37,.92),rgba(12,43,37,.55) 60%,rgba(12,43,37,0));color:#ffffff">
 <p style="margin:0;max-width:300px;font-family:'Rethink Sans',sans-serif;font-size:24px;line-height:1.3;font-weight:700">{!! st('home.truckside-helped-me-compare-multiple') !!}</p>
 <div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:999px;background:#1f4a41;color:#6ae2ae;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">TC</span><span style="font-size:14px;line-height:1.35">{!! st('home.truckside-client') !!}<br><span style="color:#c9ddd7">{!! st('home.verified-customer') !!}</span></span></div>
 </div>
 </article>
 <article style="position:relative;min-height:400px;border-radius:24px;overflow:hidden;background:#163f37;box-shadow:0 24px 48px rgba(12,43,37,.18);display:flex">
-<img src="/assets/site/images/home-trust-trucker.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 20%">
+<img src="{{ site_media('home-trust-trucker') }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 20%">
 <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:40px;background:linear-gradient(90deg,rgba(12,43,37,.92),rgba(12,43,37,.55) 60%,rgba(12,43,37,0));color:#ffffff">
 <p style="margin:0;max-width:300px;font-family:'Rethink Sans',sans-serif;font-size:24px;line-height:1.3;font-weight:700"><span style="color:#6ae2ae">{!! st('home.thousands') !!}</span> {!! st('home.of-families-and-businesses-trust') !!}</p>
 <a class="btn" href="#quote" style="align-self:flex-start">{!! st('home.get-your-free-quote-2') !!}</a>
@@ -48,37 +47,37 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
 
 <article style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:#163f37;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;box-sizing:border-box">
-<img src="/assets/site/images/coverage-owner-operator.jpg" alt="Truck driver with a clipboard beside his semi truck" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
+<img src="{{ site_media('coverage-owner-operator') }}" alt="Truck driver with a clipboard beside his semi truck" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
 <span style="position:relative;width:40px;height:40px;border-radius:10px;background:rgba(12,43,37,.55);border:1px solid rgba(106,226,174,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ae2ae" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span>
 <div style="position:relative;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:19px;color:#6ae2ae">{!! st('home.tab-owner-operator-insurance') !!}</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#e2efeb">{!! st('home.coverage-built-for-independent-truck') !!}</p></div>
 </article>
 
 <article style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:#163f37;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;box-sizing:border-box">
-<img src="/assets/site/images/coverage-fleet.jpg" alt="Smiling truck driver in the cab of a blue truck" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 35%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
+<img src="{{ site_media('coverage-fleet') }}" alt="Smiling truck driver in the cab of a blue truck" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 35%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
 <span style="position:relative;width:40px;height:40px;border-radius:10px;background:rgba(12,43,37,.55);border:1px solid rgba(106,226,174,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ae2ae" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span>
 <div style="position:relative;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:19px;color:#6ae2ae">{!! st('home.tab-fleet-insurance') !!}</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#e2efeb">{!! st('home.protect-two-trucks-or-two') !!}</p></div>
 </article>
 
 <article style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:#163f37;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;box-sizing:border-box">
-<img src="/assets/site/images/coverage-cargo.jpg" alt="White semi truck crossing a bridge at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
+<img src="{{ site_media('coverage-cargo') }}" alt="White semi truck crossing a bridge at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% center"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
 <span style="position:relative;width:40px;height:40px;border-radius:10px;background:rgba(12,43,37,.55);border:1px solid rgba(106,226,174,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ae2ae" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span>
 <div style="position:relative;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:19px;color:#6ae2ae">{!! st('home.tab-cargo-insurance') !!}</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#e2efeb">{!! st('home.protect-what-you-haul-from') !!}</p></div>
 </article>
 
 <article style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:#163f37;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;box-sizing:border-box">
-<img src="/assets/site/images/coverage-physical-damage.jpg" alt="Semi truck headlights glowing at night" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
+<img src="{{ site_media('coverage-physical-damage') }}" alt="Semi truck headlights glowing at night" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
 <span style="position:relative;width:40px;height:40px;border-radius:10px;background:rgba(12,43,37,.55);border:1px solid rgba(106,226,174,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ae2ae" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span>
 <div style="position:relative;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:19px;color:#6ae2ae">{!! st('home.tab-physical-damage-coverage') !!}</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#e2efeb">{!! st('home.repair-or-replace-your-truck') !!}</p></div>
 </article>
 
 <article style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:#163f37;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;box-sizing:border-box">
-<img src="/assets/site/images/coverage-general-liability.jpg" alt="Truck driver sitting in his cab doorway" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
+<img src="{{ site_media('coverage-general-liability') }}" alt="Truck driver sitting in his cab doorway" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
 <span style="position:relative;width:40px;height:40px;border-radius:10px;background:rgba(12,43,37,.55);border:1px solid rgba(106,226,174,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ae2ae" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span>
 <div style="position:relative;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:19px;color:#6ae2ae">{!! st('home.tab-general-liability') !!}</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#e2efeb">{!! st('home.protect-your-trucking-business-from') !!}</p></div>
 </article>
 
 <article style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:#163f37;color:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:24px;box-sizing:border-box">
-<img src="/assets/site/images/coverage-workers-comp.jpg" alt="Smiling truck driver with arms crossed in front of his trucks" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 25%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
+<img src="{{ site_media('coverage-workers-comp') }}" alt="Smiling truck driver with arms crossed in front of his trucks" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 25%"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,43,37,.15) 0%,rgba(12,43,37,.45) 40%,rgba(12,43,37,.95) 100%)"></div>
 <span style="position:relative;width:40px;height:40px;border-radius:10px;background:rgba(12,43,37,.55);border:1px solid rgba(106,226,174,.35);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ae2ae" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span>
 <div style="position:relative;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:19px;color:#6ae2ae">{!! st('home.tab-workers-comp') !!}</h3><p style="margin:0;font-size:14px;line-height:1.5;color:#e2efeb">{!! st('home.coverage-for-your-drivers-and') !!}</p></div>
 </article>
@@ -228,7 +227,7 @@
 </section>
 
 <section id="quote" style="position:relative;overflow:hidden;background:#0c2b25;color:#ffffff;padding:120px 24px">
-<video autoplay muted loop playsinline src="/assets/site/videos/cta-home.mp4" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+<video autoplay muted loop playsinline src="{{ site_media('cta-home') }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
 <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(12,43,37,.72)"></div>
 <div style="position:relative;max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
 <h2 style="font-size:52px;letter-spacing:-.02em">{!! st('home.protection-starts-here') !!}</h2>

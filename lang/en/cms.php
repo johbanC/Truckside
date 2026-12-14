@@ -28,4 +28,11 @@ return [
     'group_layout' => 'Header, menu and messages', 'group_home' => 'Home', 'group_about' => 'About Us', 'group_services' => 'Services',
     'group_truck_services' => 'Truck Services', 'group_help' => 'Help & Support', 'group_get_quote' => 'Get a Quote',
     'group_privacy' => 'Privacy Policy', 'group_terms' => 'Terms and Conditions', 'group_footer' => 'Footer',
+    'group_seo' => 'SEO: titles and descriptions',
+    'media' => 'Photos and videos',
+    'media_help' => 'Replace any photo or video of the public website. If you remove your file, the original comes back. Use landscape photos; the site crops them to fit.',
+    'current' => 'Current',
+    'replace' => 'Replace with',
+    'image_help' => 'JPG, PNG or WebP, up to 8 MB. Tip: under 300 KB loads faster.',
+    'video_help' => 'MP4 or WebM, up to 40 MB, muted and short (10–20 s). Compress it first for fast loading.',
 ];

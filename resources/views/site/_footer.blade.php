@@ -2,7 +2,7 @@
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;gap:40px">
 <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:16px;max-width:280px">
-<img src="/assets/site/images/truckside-logo.png" alt="Truckside Insurance Agency" style="height:48px;width:auto;align-self:flex-start">
+<img src="{{ site_media('truckside-logo') }}" alt="Truckside Insurance Agency" style="height:48px;width:auto;align-self:flex-start">
 <p style="margin:0;color:#c9ddd7;font-size:14px;line-height:1.6">{!! st('footer.compare-trusted-insurance-carriers-g') !!}</p>
 <div style="display:flex;gap:10px">
 @foreach($social as $label => [$short, $url])

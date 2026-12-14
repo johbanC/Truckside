@@ -1,6 +1,5 @@
 @extends('site.layout')
 
-@section('title', 'Commercial Truck Insurance Services | Truckside')
 @section('active', 'services')
 
 @section('content')
@@ -13,7 +12,7 @@
 <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#quote">{!! st('services.get-your-free-quote') !!}</a><a class="ghost" href="#quote">{!! st('services.talk-with-our-team') !!}</a></div>
 </div>
 <div style="flex:1 1 420px;position:relative;padding-bottom:36px">
-<img src="/assets/site/images/services-hero-truck.jpg" alt="Commercial truck traveling on a desert highway" style="display:block;width:100%;height:380px;object-fit:cover;object-position:center 70%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
+<img src="{{ site_media('services-hero-truck') }}" alt="Commercial truck traveling on a desert highway" style="display:block;width:100%;height:380px;object-fit:cover;object-position:center 70%;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
 <div style="position:absolute;right:-12px;bottom:0;background:rgba(255,255,255,.96);color:#0c2b25;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.3);padding:18px 22px;display:flex;gap:14px;align-items:center;max-width:280px">
 <span style="font-family:'Rethink Sans',sans-serif;font-size:34px;font-weight:800;color:#1d7a5c">35+</span><span style="font-size:13px;line-height:1.4;color:#3d5a53">{!! st('services.reputable-insurance-carriers-includi') !!}</span>
 </div>
@@ -81,7 +80,7 @@
 <section class="asphalt" style="background:#0c2b25;color:#ffffff;padding:104px 0">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div style="flex:1 1 440px;position:relative;padding-bottom:28px">
-<img src="/assets/site/images/services-carrier-access.jpg" alt="Trucker standing proudly in front of his car-hauler truck" style="display:block;width:100%;height:420px;object-fit:cover;object-position:55% center;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
+<img src="{{ site_media('services-carrier-access') }}" alt="Trucker standing proudly in front of his car-hauler truck" style="display:block;width:100%;height:420px;object-fit:cover;object-position:55% center;border-radius:24px;box-shadow:0 24px 48px rgba(0,0,0,.3)">
 <span style="position:absolute;left:24px;bottom:0;background:#0c2b25;border:1px solid #2c5a50;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:600;color:#6ae2ae">{!! st('services.built-for-real-trucking-operations') !!}</span>
 </div>
 <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:20px">

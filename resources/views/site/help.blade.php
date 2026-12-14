@@ -1,6 +1,5 @@
 @extends('site.layout')
 
-@section('title', 'Help & Support | Truckside')
 @section('active', 'help-support')
 
 @section('content')

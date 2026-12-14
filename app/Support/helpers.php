@@ -17,3 +17,11 @@ if (! function_exists('st_plain')) {
         return SiteText::plain($key);
     }
 }
+
+if (! function_exists('site_media')) {
+    /** URL de una foto o video del sitio (editable desde el panel). */
+    function site_media(string $slot): string
+    {
+        return \App\Models\SiteMedia::url($slot);
+    }
+}
